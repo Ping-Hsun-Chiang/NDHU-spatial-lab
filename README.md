@@ -79,7 +79,7 @@ Only the name, degree and email are shown.
 
 ### Alumni
 
-Add `graduationYear` (plus the alumni fields) to a student entry when they graduate.
+Add `graduationDate` (plus the alumni fields) to a student entry when they graduate.
 
 ```json
 {
@@ -88,7 +88,7 @@ Add `graduationYear` (plus the alumni fields) to a student entry when they gradu
   "name": "John Smith",
   "avatar": "",
   "degree": "M.S.",
-  "graduationYear": 2026,
+  "graduationDate": "2026.07",
   "currentPosition": "GIS Engineer",
   "currentCompany": "Example Co.",
   "email": "john@example.com",
@@ -111,7 +111,7 @@ Add `graduationYear` (plus the alumni fields) to a student entry when they gradu
 | `interests` | Faculty / collaborators: research-interest tags used by the filters |
 | `publications[].links` | `doi`, `pdf`, `arxiv`, `url` (any other link, e.g. a thesis repository); leave empty strings to hide a button |
 | `timeline[].type` | `experience` or `education`; alumni pages show `experience` entries only |
-| `graduationYear` | Students: graduation year (number) |
+| `graduationDate` | Students: `"YYYY.MM"` (e.g. `"2026.07"`), or `"YYYY"` when the month is unknown. Shown as *Jul 2026*; the older `graduationYear` field is still accepted |
 | `currentPosition`, `currentCompany` | Alumni: current job title and employer |
 | `status` | Optional: `current` or `alumni`, overrides the automatic rule below |
 
@@ -119,7 +119,7 @@ Empty fields are hidden automatically. To rename or reorder tabs, edit the `cate
 
 ### Current students vs. alumni
 
-A student is listed under **Alumni** when `graduationYear` is the current year or earlier, and under **Current Students** otherwise (including when no year is given). Set `"status": "current"` or `"status": "alumni"` to override this, for example for a student who graduates later in the current year. Alumni are sorted by graduation year, so earlier graduates appear lower on the page.
+A student is listed under **Alumni** once `graduationDate` has been reached (the given month, or any time in the given year when only the year is set), and under **Current Students** otherwise (including when no date is given). Set `"status": "current"` or `"status": "alumni"` to override this. Alumni are sorted by graduation year and month, newest first; entries with only a year appear after those with a month in the same year.
 
 ## Local preview
 
