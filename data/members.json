@@ -1,0 +1,145 @@
+{
+  "categories": [
+    { "id": "faculty", "label": "Faculty" },
+    { "id": "collaborators", "label": "Collaborators" },
+    { "id": "students", "label": "Current Students" },
+    { "id": "alumni", "label": "Alumni" }
+  ],
+  "members": [
+    {
+      "id": "alex-morgan",
+      "category": "faculty",
+      "name": "Alex Morgan",
+      "avatar": "",
+      "title": "Professor & Lab Director",
+      "affiliation": "Department of Natural Resources and Environmental Studies",
+      "email": "alex.morgan@example.edu",
+      "website": "",
+      "bio": "Alex leads the Spatial Lab and works on spatial statistics, remote sensing and GIS-based decision support for environmental planning. Current projects focus on land-use change modelling and coastal hazard mapping.",
+      "interests": ["Spatial Statistics", "Remote Sensing", "GIS", "Land Use Change"],
+      "publications": [
+        {
+          "title": "Bayesian spatial models for land-use transition in mountainous watersheds",
+          "authors": "A. Morgan, L. Chen, R. Patel",
+          "venue": "International Journal of Geographical Information Science",
+          "year": 2025,
+          "links": { "doi": "https://doi.org/10.0000/example.2025.001", "pdf": "", "arxiv": "" }
+        },
+        {
+          "title": "Multi-sensor fusion for shoreline change detection",
+          "authors": "A. Morgan, S. Wang",
+          "venue": "Remote Sensing of Environment",
+          "year": 2023,
+          "links": { "doi": "https://doi.org/10.0000/example.2023.014", "pdf": "", "arxiv": "https://arxiv.org/abs/0000.00000" }
+        }
+      ],
+      "timeline": [
+        { "type": "experience", "period": "2020 – Present", "role": "Professor", "organization": "National Dong Hwa University", "description": "Director of the Spatial Lab." },
+        { "type": "experience", "period": "2014 – 2020", "role": "Associate Professor", "organization": "National Dong Hwa University", "description": "" },
+        { "type": "education", "period": "2008 – 2013", "role": "Ph.D. in Geography", "organization": "Example State University", "description": "Dissertation on spatial point-process models." }
+      ]
+    },
+    {
+      "id": "lin-chen",
+      "category": "collaborators",
+      "name": "Lin Chen",
+      "avatar": "",
+      "title": "Associate Research Fellow",
+      "affiliation": "Institute of Earth Observation (Example)",
+      "email": "",
+      "website": "https://example.org",
+      "bio": "Lin collaborates with the lab on deep-learning approaches for satellite image segmentation and urban heat island analysis.",
+      "interests": ["Remote Sensing", "Deep Learning", "Urban Climate"],
+      "publications": [
+        {
+          "title": "Transformer-based segmentation of urban land cover from Sentinel-2 imagery",
+          "authors": "L. Chen, A. Morgan",
+          "venue": "ISPRS Journal of Photogrammetry and Remote Sensing",
+          "year": 2024,
+          "links": { "doi": "https://doi.org/10.0000/example.2024.031", "pdf": "", "arxiv": "https://arxiv.org/abs/0000.00001" }
+        }
+      ],
+      "timeline": [
+        { "type": "experience", "period": "2019 – Present", "role": "Associate Research Fellow", "organization": "Institute of Earth Observation (Example)", "description": "" },
+        { "type": "education", "period": "2013 – 2018", "role": "Ph.D. in Computer Science", "organization": "Example Institute of Technology", "description": "" }
+      ]
+    },
+    {
+      "id": "ryan-patel",
+      "category": "students",
+      "name": "Ryan Patel",
+      "avatar": "",
+      "title": "Ph.D. Student",
+      "cohort": "Class of 2023",
+      "email": "",
+      "website": "",
+      "bio": "Ryan studies spatio-temporal modelling of landslide susceptibility using UAV photogrammetry and machine learning.",
+      "interests": ["Spatial Statistics", "UAV Photogrammetry", "Natural Hazards", "Machine Learning"],
+      "publications": [
+        {
+          "title": "UAV-derived terrain features for landslide susceptibility mapping",
+          "authors": "R. Patel, A. Morgan",
+          "venue": "Geomorphology",
+          "year": 2025,
+          "links": { "doi": "https://doi.org/10.0000/example.2025.077", "pdf": "", "arxiv": "" }
+        }
+      ],
+      "timeline": [
+        { "type": "education", "period": "2023 – Present", "role": "Ph.D. Student", "organization": "National Dong Hwa University", "description": "" },
+        { "type": "experience", "period": "2021 – 2023", "role": "GIS Analyst", "organization": "Example Engineering Consultants", "description": "" },
+        { "type": "education", "period": "2019 – 2021", "role": "M.S. in Geomatics", "organization": "Example University", "description": "" }
+      ]
+    },
+    {
+      "id": "mia-huang",
+      "category": "students",
+      "name": "Mia Huang",
+      "avatar": "",
+      "title": "M.S. Student",
+      "cohort": "Class of 2025",
+      "email": "",
+      "website": "",
+      "bio": "Mia works on accessibility analysis of public services with network-based GIS methods.",
+      "interests": ["GIS", "Network Analysis", "Urban Planning"],
+      "publications": [],
+      "timeline": [
+        { "type": "education", "period": "2025 – Present", "role": "M.S. Student", "organization": "National Dong Hwa University", "description": "" },
+        { "type": "education", "period": "2021 – 2025", "role": "B.S. in Geography", "organization": "Example University", "description": "" }
+      ]
+    },
+    {
+      "id": "sophie-wang",
+      "category": "alumni",
+      "name": "Sophie Wang",
+      "avatar": "",
+      "title": "M.S.",
+      "cohort": "Class of 2020",
+      "graduationYear": 2022,
+      "currentAffiliation": "Data Scientist, Example Mapping Co.",
+      "email": "",
+      "website": "",
+      "bio": "Sophie's thesis examined multi-sensor shoreline change detection along the eastern coast.",
+      "interests": ["Remote Sensing", "Coastal Geomorphology"],
+      "publications": [
+        {
+          "title": "Multi-sensor fusion for shoreline change detection",
+          "authors": "A. Morgan, S. Wang",
+          "venue": "Remote Sensing of Environment",
+          "year": 2023,
+          "links": { "doi": "https://doi.org/10.0000/example.2023.014", "pdf": "", "arxiv": "https://arxiv.org/abs/0000.00000" }
+        },
+        {
+          "title": "Shoreline dynamics from optical and SAR time series (M.S. Thesis)",
+          "authors": "S. Wang",
+          "venue": "National Dong Hwa University",
+          "year": 2022,
+          "links": { "doi": "", "pdf": "https://example.org/thesis.pdf", "arxiv": "" }
+        }
+      ],
+      "timeline": [
+        { "type": "experience", "period": "2022 – Present", "role": "Data Scientist", "organization": "Example Mapping Co.", "description": "" },
+        { "type": "education", "period": "2020 – 2022", "role": "M.S. Student", "organization": "National Dong Hwa University", "description": "" }
+      ]
+    }
+  ]
+}
