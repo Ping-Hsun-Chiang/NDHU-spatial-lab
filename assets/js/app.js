@@ -41,14 +41,42 @@
       '" loading="lazy" onerror="this.outerHTML=this.dataset.fallback" data-fallback="' + escapeHtml(fallback) + '">';
   }
 
-  var THIS_YEAR = new Date().getFullYear();
+  var NOW = new Date();
+  var THIS_YEAR = NOW.getFullYear();
+  var THIS_MONTH = NOW.getMonth() + 1;
+  var MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 
-  /* A student is an alumnus when "status" says so, or when the graduation year has passed. */
+  /*
+   * Graduation date from "graduationDate" ("2018.07", "2018-07" or "2018"),
+   * falling back to the older "graduationYear" field. Month is 0 when unknown.
+   */
+  function graduation(m) {
+    var raw = m.graduationDate != null && m.graduationDate !== "" ? m.graduationDate : m.graduationYear;
+    var match = String(raw == null ? "" : raw).trim().match(/^(\d{4})(?:[.\-\/](\d{1,2}))?$/);
+    if (!match) return null;
+    var month = match[2] ? Number(match[2]) : 0;
+    return { year: Number(match[1]), month: month >= 1 && month <= 12 ? month : 0 };
+  }
+
+  function graduationKey(m) {
+    var g = graduation(m);
+    return g ? g.year * 100 + g.month : Infinity;
+  }
+
+  /* "Jul 2018", or just "2014" when the month is unknown. */
+  function formatGraduation(m) {
+    var g = graduation(m);
+    if (!g) return "";
+    return g.month ? MONTHS[g.month - 1] + " " + g.year : String(g.year);
+  }
+
+  /* A student is an alumnus when "status" says so, or when the graduation date has passed. */
   function isAlumni(m) {
     if (m.status === "alumni") return true;
     if (m.status === "current") return false;
-    var year = Number(m.graduationYear);
-    return !!year && year <= THIS_YEAR;
+    var g = graduation(m);
+    if (!g) return false;
+    return g.month ? g.year * 100 + g.month <= THIS_YEAR * 100 + THIS_MONTH : g.year <= THIS_YEAR;
   }
 
   /* Accept the legacy "alumni" category and fold it into "students". */
@@ -61,8 +89,8 @@
   }
 
   function byGraduationDesc(a, b) {
-    var ya = Number(a.graduationYear) || Infinity;
-    var yb = Number(b.graduationYear) || Infinity;
+    var ya = graduationKey(a);
+    var yb = graduationKey(b);
     if (ya !== yb) return yb - ya;
     return a.name.localeCompare(b.name);
   }
@@ -103,7 +131,7 @@
     }
     if (!state.query) return true;
     var haystack = [member.name, member.title, member.degree, member.cohort, member.bio, member.affiliation,
-      member.currentPosition, member.currentCompany, member.currentAffiliation, member.graduationYear]
+      member.currentPosition, member.currentCompany, member.currentAffiliation, formatGraduation(member)]
       .concat(tags).join(" ").toLowerCase();
     return haystack.indexOf(state.query) !== -1;
   }
@@ -192,11 +220,12 @@
   /* Alumni: name, degree, graduation year, current position and company; opens the detail view. */
   function alumniCardHtml(m) {
     var job = currentJob(m);
-    var degreeLine = [m.degree, m.graduationYear ? "Class of " + m.graduationYear : ""].filter(Boolean).join(" · ");
+    var grad = formatGraduation(m);
     return '<button class="member-card" type="button" data-id="' + escapeHtml(m.id) + '" aria-haspopup="dialog">' +
       '<div class="card-head">' + avatarHtml(m) + "<div>" +
       '<h3 class="card-name">' + escapeHtml(m.name) + "</h3>" +
-      '<p class="card-title">' + escapeHtml(degreeLine) + "</p></div></div>" +
+      '<p class="card-title">' + escapeHtml(m.degree || "") + "</p>" +
+      (grad ? '<p class="card-title">Graduated ' + escapeHtml(grad) + "</p>" : "") + "</div></div>" +
       ((job.position || job.company)
         ? '<p class="card-job">' + (job.position ? '<span class="job-position">' + escapeHtml(job.position) + "</span>" : "") +
           (job.company ? '<span class="job-company">' + escapeHtml(job.company) + "</span>" : "") + "</p>"
@@ -302,7 +331,7 @@
       "</div></div>" +
       '<div class="alumni-box">' +
       infoItem("Degree", m.degree) +
-      infoItem("Graduation Year", m.graduationYear) +
+      infoItem("Graduation", formatGraduation(m)) +
       infoItem("Current Position", job.position) +
       infoItem("Company", job.company) + "</div>" +
       ((m.publications || []).length ? "<h3>Publications</h3>" + publicationsHtml(m.publications) : "") +
