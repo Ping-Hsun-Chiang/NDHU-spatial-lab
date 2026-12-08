@@ -7,10 +7,10 @@ Live site: https://ping-hsun-chiang.github.io/NDHU-spatial-lab/
 ## Features
 
 - Member tabs: **Faculty**, **Collaborators** and **Students**
-- The Students tab lists **Current Students** first, then **Alumni** grouped by graduation year (most recent first)
-- Research-interest tag filters (multiple tags combine with AND) and keyword search
-- Member cards that open a detail dialog with bio, publications (DOI / PDF / arXiv links) and an experience & education timeline
-- Alumni show graduation year and current affiliation; current students show their expected graduation year
+- The Students tab lists **Current Students** (name, degree, email) first, then **Alumni** (name, degree, graduation year, current position and company), most recent graduates first
+- Research-interest tag filters (Faculty and Collaborators; multiple tags combine with AND) and keyword search
+- Faculty and collaborator cards open a detail dialog with bio, publications (DOI / PDF / arXiv links) and an experience & education timeline
+- Alumni cards open a detail dialog with email, publications and work experience; current student cards are not clickable
 - Deep links to a profile, e.g. `index.html#member=alex-morgan`
 
 ## Project structure
@@ -31,18 +31,18 @@ Content lives only in `data/members.json`; the layout never needs to change when
 
 ## Editing members
 
-Add an object to the `members` array in `data/members.json`:
+All content is in the `members` array of `data/members.json`. Copy an existing entry of the same kind and edit it.
+
+### Faculty and collaborators
 
 ```json
 {
   "id": "jane-doe",
-  "category": "students",
+  "category": "faculty",
   "name": "Jane Doe",
   "avatar": "assets/img/avatars/jane-doe.jpg",
-  "title": "M.S. Student",
-  "cohort": "2026 Cohort",
-  "graduationYear": 2028,
-  "affiliation": "",
+  "title": "Assistant Professor",
+  "affiliation": "Department of ...",
   "email": "jane@example.edu",
   "website": "",
   "bio": "Short biography.",
@@ -57,29 +57,69 @@ Add an object to the `members` array in `data/members.json`:
     }
   ],
   "timeline": [
-    { "type": "education", "period": "2026 – Present", "role": "M.S. Student", "organization": "National Dong Hwa University", "description": "" }
+    { "type": "education", "period": "2015 – 2020", "role": "Ph.D. in Geography", "organization": "Example University", "description": "" }
   ]
 }
 ```
 
+### Current students
+
+Only the name, degree and email are shown.
+
+```json
+{
+  "id": "john-smith",
+  "category": "students",
+  "name": "John Smith",
+  "avatar": "",
+  "degree": "M.S.",
+  "email": "john@example.edu"
+}
+```
+
+### Alumni
+
+Add `graduationYear` (plus the alumni fields) to a student entry when they graduate.
+
+```json
+{
+  "id": "john-smith",
+  "category": "students",
+  "name": "John Smith",
+  "avatar": "",
+  "degree": "M.S.",
+  "graduationYear": 2026,
+  "currentPosition": "GIS Engineer",
+  "currentCompany": "Example Co.",
+  "email": "john@example.com",
+  "publications": [],
+  "timeline": [
+    { "type": "experience", "period": "2026 – Present", "role": "GIS Engineer", "organization": "Example Co.", "description": "" }
+  ]
+}
+```
+
+### Field reference
+
 | Field | Notes |
 | --- | --- |
 | `id` | Unique, URL-safe; used for deep links |
-| `category` | One of the `id`s in `categories`: `faculty`, `collaborators`, `students` |
+| `category` | `faculty`, `collaborators` or `students` (must match an `id` in `categories`) |
 | `avatar` | Optional image path; initials are shown when empty or missing |
-| `title` / `cohort` | Job title or degree; entry cohort for students, e.g. `2026 Cohort` |
-| `interests` | Research interests / expertise tags; used by the filters |
+| `title` | Faculty / collaborators: job title |
+| `degree` | Students: `M.S.` or `Ph.D.` (Ph.D. students are listed first) |
+| `interests` | Faculty / collaborators: research-interest tags used by the filters |
 | `publications[].links` | `doi`, `pdf`, `arxiv`; leave empty strings to hide a button |
-| `timeline[].type` | `education` or `experience` |
-| `graduationYear` | Students: expected or actual graduation year (number) |
-| `currentAffiliation` | Alumni: current position, e.g. `Data Scientist, Example Co.` |
+| `timeline[].type` | `experience` or `education`; alumni pages show `experience` entries only |
+| `graduationYear` | Students: graduation year (number) |
+| `currentPosition`, `currentCompany` | Alumni: current job title and employer |
 | `status` | Optional: `current` or `alumni`, overrides the automatic rule below |
 
-Empty fields are hidden automatically.
+Empty fields are hidden automatically. To rename or reorder tabs, edit the `categories` array.
 
 ### Current students vs. alumni
 
-All students use `"category": "students"`. A student is listed under **Alumni** when `graduationYear` is the current year or earlier, and under **Current Students** otherwise (including when no year is given). Set `"status": "current"` or `"status": "alumni"` to override this, for example when a student is delayed or graduates early. Both sections are sorted by graduation year, so earlier graduates appear lower on the page. To rename or reorder tabs, edit the `categories` array.
+A student is listed under **Alumni** when `graduationYear` is the current year or earlier, and under **Current Students** otherwise (including when no year is given). Set `"status": "current"` or `"status": "alumni"` to override this, for example for a student who graduates later in the current year. Alumni are sorted by graduation year, so earlier graduates appear lower on the page.
 
 ## Local preview
 
