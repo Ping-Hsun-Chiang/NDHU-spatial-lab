@@ -103,6 +103,384 @@
       "timeline": [
         { "type": "experience", "period": "Dec 2026 – Present", "role": "軟體設計資深工程師", "organization": "台達電子工業股份有限公司", "description": "" }
       ]
+    },
+    {
+      "id": "chung-2026",
+      "category": "students",
+      "name": "鐘睦茵",
+      "avatar": "",
+      "degree": "M.S.",
+      "graduationYear": 2026,
+      "currentPosition": "",
+      "currentCompany": "",
+      "email": "",
+      "publications": [
+        {
+          "title": "Spatiotemporal Varying Coefficient Models for Assessing the Association Between Air Pollution and Health Outcomes in Taiwan",
+          "authors": "鐘睦茵",
+          "venue": "M.S. Thesis, National Dong Hwa University",
+          "year": 2026,
+          "links": { "doi": "", "pdf": "", "arxiv": "", "url": "https://hdl.handle.net/11296/kk7pc7" }
+        }
+      ],
+      "timeline": []
+    },
+    {
+      "id": "yi-ling-chung",
+      "category": "students",
+      "name": "Yi-Ling Chung",
+      "avatar": "",
+      "degree": "M.S.",
+      "graduationYear": 2026,
+      "currentPosition": "",
+      "currentCompany": "",
+      "email": "",
+      "publications": [
+        {
+          "title": "Unhealthy Dietary Patterns, Gut Microbiome Mediation, and Risk of ADHD: Evidence from a Pediatric Population Study",
+          "authors": "Y.-L. Chung",
+          "venue": "M.S. Thesis, National Dong Hwa University",
+          "year": 2026,
+          "links": { "doi": "", "pdf": "", "arxiv": "", "url": "https://hdl.handle.net/11296/8bda87" }
+        }
+      ],
+      "timeline": []
+    },
+    {
+      "id": "chia-jui-shih",
+      "category": "students",
+      "name": "Chia-Jui Shih",
+      "avatar": "",
+      "degree": "M.S.",
+      "graduationYear": 2025,
+      "currentPosition": "",
+      "currentCompany": "",
+      "email": "",
+      "publications": [
+        {
+          "title": "Threshold Detection for Regression Models",
+          "authors": "C.-J. Shih",
+          "venue": "M.S. Thesis, National Dong Hwa University",
+          "year": 2025,
+          "links": { "doi": "", "pdf": "", "arxiv": "", "url": "https://hdl.handle.net/11296/hu9h24" }
+        }
+      ],
+      "timeline": []
+    },
+    {
+      "id": "che-wei-liu",
+      "category": "students",
+      "name": "Che-Wei Liu",
+      "avatar": "",
+      "degree": "M.S.",
+      "graduationYear": 2025,
+      "currentPosition": "",
+      "currentCompany": "",
+      "email": "",
+      "publications": [
+        {
+          "title": "Black-Box Function Variable Selection and Extreme Value Search",
+          "authors": "C.-W. Liu",
+          "venue": "M.S. Thesis, National Dong Hwa University",
+          "year": 2025,
+          "links": { "doi": "", "pdf": "", "arxiv": "", "url": "https://hdl.handle.net/11296/w6da7z" }
+        }
+      ],
+      "timeline": []
+    },
+    {
+      "id": "yu-jin-wu",
+      "category": "students",
+      "name": "Yu-Jin Wu",
+      "avatar": "",
+      "degree": "M.S.",
+      "graduationYear": 2025,
+      "currentPosition": "",
+      "currentCompany": "",
+      "email": "",
+      "publications": [
+        {
+          "title": "Constipation Prediction in Parkinson’s Disease with Gut Microbiota and Clinical Features",
+          "authors": "Y.-J. Wu",
+          "venue": "M.S. Thesis, National Dong Hwa University",
+          "year": 2025,
+          "links": { "doi": "", "pdf": "", "arxiv": "", "url": "https://hdl.handle.net/11296/aqj2sg" }
+        }
+      ],
+      "timeline": []
+    },
+    {
+      "id": "chuan-hsuan-tai",
+      "category": "students",
+      "name": "Chuan-Hsuan Tai",
+      "avatar": "",
+      "degree": "M.S.",
+      "graduationYear": 2024,
+      "currentPosition": "",
+      "currentCompany": "",
+      "email": "",
+      "publications": [
+        {
+          "title": "Discussion of Generalized Estimating Equation on Spatial Zero-Inflated Binomial Data",
+          "authors": "C.-H. Tai",
+          "venue": "M.S. Thesis, National Dong Hwa University",
+          "year": 2024,
+          "links": { "doi": "", "pdf": "", "arxiv": "", "url": "https://hdl.handle.net/11296/52eque" }
+        }
+      ],
+      "timeline": []
+    },
+    {
+      "id": "shi-chang-luo",
+      "category": "students",
+      "name": "Shi-Chang Luo",
+      "avatar": "",
+      "degree": "M.S.",
+      "graduationYear": 2024,
+      "currentPosition": "",
+      "currentCompany": "",
+      "email": "",
+      "publications": [
+        {
+          "title": "Using Comorbidity To Predict Attention Deficit Hyperactivity Disorder",
+          "authors": "S.-C. Luo",
+          "venue": "M.S. Thesis, National Dong Hwa University",
+          "year": 2024,
+          "links": { "doi": "", "pdf": "", "arxiv": "", "url": "https://hdl.handle.net/11296/976864" }
+        }
+      ],
+      "timeline": []
+    },
+    {
+      "id": "jia-yi-lin",
+      "category": "students",
+      "name": "Jia-Yi Lin",
+      "avatar": "",
+      "degree": "M.S.",
+      "graduationYear": 2024,
+      "currentPosition": "",
+      "currentCompany": "",
+      "email": "",
+      "publications": [
+        {
+          "title": "The Impact of Air Pollution on Attention Deficit Hyperactivity Disorder",
+          "authors": "J.-Y. Lin",
+          "venue": "M.S. Thesis, National Dong Hwa University",
+          "year": 2024,
+          "links": { "doi": "", "pdf": "", "arxiv": "", "url": "https://hdl.handle.net/11296/258t8n" }
+        }
+      ],
+      "timeline": []
+    },
+    {
+      "id": "ying-han-shiung",
+      "category": "students",
+      "name": "Ying-Han Shiung",
+      "avatar": "",
+      "degree": "M.S.",
+      "graduationYear": 2023,
+      "currentPosition": "",
+      "currentCompany": "",
+      "email": "",
+      "publications": [
+        {
+          "title": "Application of Spatial Models on California Covid-19 Data",
+          "authors": "Y.-H. Shiung",
+          "venue": "M.S. Thesis, National Dong Hwa University",
+          "year": 2023,
+          "links": { "doi": "", "pdf": "", "arxiv": "", "url": "https://hdl.handle.net/11296/j4229n" }
+        }
+      ],
+      "timeline": []
+    },
+    {
+      "id": "chia-hung-lin",
+      "category": "students",
+      "name": "Chia-Hung Lin",
+      "avatar": "",
+      "degree": "M.S.",
+      "graduationYear": 2023,
+      "currentPosition": "",
+      "currentCompany": "",
+      "email": "",
+      "publications": [
+        {
+          "title": "Statistical Learning in the Universal Kriging",
+          "authors": "C.-H. Lin",
+          "venue": "M.S. Thesis, National Dong Hwa University",
+          "year": 2023,
+          "links": { "doi": "", "pdf": "", "arxiv": "", "url": "https://hdl.handle.net/11296/rthh4a" }
+        }
+      ],
+      "timeline": []
+    },
+    {
+      "id": "sheng-lien-hsu",
+      "category": "students",
+      "name": "Sheng-Lien Hsu",
+      "avatar": "",
+      "degree": "M.S.",
+      "graduationYear": 2021,
+      "currentPosition": "",
+      "currentCompany": "",
+      "email": "",
+      "publications": [
+        {
+          "title": "Statistical analysis of ADHD regional distribution and related diseases",
+          "authors": "S.-L. Hsu",
+          "venue": "M.S. Thesis, National Dong Hwa University",
+          "year": 2021,
+          "links": { "doi": "", "pdf": "", "arxiv": "", "url": "https://hdl.handle.net/11296/6qb4cz" }
+        }
+      ],
+      "timeline": []
+    },
+    {
+      "id": "bo-yu-lin",
+      "category": "students",
+      "name": "Bo-Yu Lin",
+      "avatar": "",
+      "degree": "M.S.",
+      "graduationYear": 2021,
+      "currentPosition": "",
+      "currentCompany": "",
+      "email": "",
+      "publications": [
+        {
+          "title": "The information detection and application for the varying Logistic Regression Model",
+          "authors": "B.-Y. Lin",
+          "venue": "M.S. Thesis, National Dong Hwa University",
+          "year": 2021,
+          "links": { "doi": "", "pdf": "", "arxiv": "", "url": "https://hdl.handle.net/11296/5he25b" }
+        }
+      ],
+      "timeline": []
+    },
+    {
+      "id": "lin-2020",
+      "category": "students",
+      "name": "林子祥",
+      "avatar": "",
+      "degree": "M.S.",
+      "graduationYear": 2020,
+      "currentPosition": "",
+      "currentCompany": "",
+      "email": "",
+      "publications": [
+        {
+          "title": "Spatial Random Process Estimation via Two-stage Iterations",
+          "authors": "林子祥",
+          "venue": "M.S. Thesis, National Dong Hwa University",
+          "year": 2020,
+          "links": { "doi": "", "pdf": "", "arxiv": "", "url": "https://hdl.handle.net/11296/hk52rx" }
+        }
+      ],
+      "timeline": []
+    },
+    {
+      "id": "san-teng-huang",
+      "category": "students",
+      "name": "San-Teng Huang",
+      "avatar": "",
+      "degree": "M.S.",
+      "graduationYear": 2019,
+      "currentPosition": "",
+      "currentCompany": "",
+      "email": "",
+      "publications": [
+        {
+          "title": "The information detection for the Generalized Additive Model",
+          "authors": "S.-T. Huang",
+          "venue": "M.S. Thesis, National Dong Hwa University",
+          "year": 2019,
+          "links": { "doi": "", "pdf": "", "arxiv": "", "url": "https://hdl.handle.net/11296/te66eq" }
+        }
+      ],
+      "timeline": []
+    },
+    {
+      "id": "wei-te-lin",
+      "category": "students",
+      "name": "Wei-Te Lin",
+      "avatar": "",
+      "degree": "M.S.",
+      "graduationYear": 2018,
+      "currentPosition": "",
+      "currentCompany": "",
+      "email": "",
+      "publications": [
+        {
+          "title": "Variable selection on the mixture of additive quantile regression models",
+          "authors": "W.-T. Lin",
+          "venue": "M.S. Thesis, National Dong Hwa University",
+          "year": 2018,
+          "links": { "doi": "", "pdf": "", "arxiv": "", "url": "https://hdl.handle.net/11296/nma266" }
+        }
+      ],
+      "timeline": []
+    },
+    {
+      "id": "chien-hung-chen",
+      "category": "students",
+      "name": "Chien-Hung Chen",
+      "avatar": "",
+      "degree": "M.S.",
+      "graduationYear": 2015,
+      "currentPosition": "",
+      "currentCompany": "",
+      "email": "",
+      "publications": [
+        {
+          "title": "Computational Instability of Inverse of Spatial Covariance Matrices",
+          "authors": "C.-H. Chen",
+          "venue": "M.S. Thesis, National Dong Hwa University",
+          "year": 2015,
+          "links": { "doi": "", "pdf": "", "arxiv": "", "url": "https://hdl.handle.net/11296/7g25e6" }
+        }
+      ],
+      "timeline": []
+    },
+    {
+      "id": "shang-yu-lin",
+      "category": "students",
+      "name": "Shang-Yu Lin",
+      "avatar": "",
+      "degree": "M.S.",
+      "graduationYear": 2015,
+      "currentPosition": "",
+      "currentCompany": "",
+      "email": "",
+      "publications": [
+        {
+          "title": "Computational problems on Spatial Estimation and Prediction",
+          "authors": "S.-Y. Lin",
+          "venue": "M.S. Thesis, National Dong Hwa University",
+          "year": 2015,
+          "links": { "doi": "", "pdf": "", "arxiv": "", "url": "https://hdl.handle.net/11296/2n9zn3" }
+        }
+      ],
+      "timeline": []
+    },
+    {
+      "id": "yi-ching-lee",
+      "category": "students",
+      "name": "Yi-Ching Lee",
+      "avatar": "",
+      "degree": "M.S.",
+      "graduationYear": 2014,
+      "currentPosition": "",
+      "currentCompany": "",
+      "email": "",
+      "publications": [
+        {
+          "title": "A Comparison of The General Linear Model and Hierarchical Linear Model",
+          "authors": "Y.-C. Lee",
+          "venue": "M.S. Thesis, National Dong Hwa University",
+          "year": 2014,
+          "links": { "doi": "", "pdf": "", "arxiv": "", "url": "https://hdl.handle.net/11296/3q2xk6" }
+        }
+      ],
+      "timeline": []
     }
   ]
 }
