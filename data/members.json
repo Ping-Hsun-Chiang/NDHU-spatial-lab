@@ -1,8 +1,17 @@
 {
   "categories": [
-    { "id": "faculty", "label": "Faculty" },
-    { "id": "collaborators", "label": "Collaborators" },
-    { "id": "students", "label": "Students" }
+    {
+      "id": "faculty",
+      "label": "Faculty"
+    },
+    {
+      "id": "collaborators",
+      "label": "Collaborators"
+    },
+    {
+      "id": "students",
+      "label": "Students"
+    }
   ],
   "members": [
     {
@@ -15,7 +24,12 @@
       "email": "alex.morgan@example.edu",
       "website": "",
       "bio": "Alex leads the Spatial Lab and works on spatial statistics, remote sensing and GIS-based decision support for environmental planning. Current projects focus on land-use change modelling and coastal hazard mapping.",
-      "interests": ["Spatial Statistics", "Remote Sensing", "GIS", "Land Use Change"],
+      "interests": [
+        "Spatial Statistics",
+        "Remote Sensing",
+        "GIS",
+        "Land Use Change"
+      ],
       "publications": [
         {
           "title": "Bayesian spatial models for land-use transition in mountainous watersheds",
@@ -48,7 +62,11 @@
       "email": "",
       "website": "https://example.org",
       "bio": "Lin collaborates with the lab on deep-learning approaches for satellite image segmentation and urban heat island analysis.",
-      "interests": ["Remote Sensing", "Deep Learning", "Urban Climate"],
+      "interests": [
+        "Remote Sensing",
+        "Deep Learning",
+        "Urban Climate"
+      ],
       "publications": [
         {
           "title": "Transformer-based segmentation of urban land cover from Sentinel-2 imagery",
@@ -68,59 +86,27 @@
       "category": "students",
       "name": "Ryan Patel",
       "avatar": "",
-      "title": "Ph.D. Student",
-      "cohort": "2023 Cohort",
-      "graduationYear": 2028,
-      "email": "",
-      "website": "",
-      "bio": "Ryan studies spatio-temporal modelling of landslide susceptibility using UAV photogrammetry and machine learning.",
-      "interests": ["Spatial Statistics", "UAV Photogrammetry", "Natural Hazards", "Machine Learning"],
-      "publications": [
-        {
-          "title": "UAV-derived terrain features for landslide susceptibility mapping",
-          "authors": "R. Patel, A. Morgan",
-          "venue": "Geomorphology",
-          "year": 2025,
-          "links": { "doi": "https://doi.org/10.0000/example.2025.077", "pdf": "", "arxiv": "" }
-        }
-      ],
-      "timeline": [
-        { "type": "education", "period": "2023 – Present", "role": "Ph.D. Student", "organization": "National Dong Hwa University", "description": "" },
-        { "type": "experience", "period": "2021 – 2023", "role": "GIS Analyst", "organization": "Example Engineering Consultants", "description": "" },
-        { "type": "education", "period": "2019 – 2021", "role": "M.S. in Geomatics", "organization": "Example University", "description": "" }
-      ]
+      "degree": "Ph.D.",
+      "email": "ryan.patel@example.edu"
     },
     {
       "id": "mia-huang",
       "category": "students",
       "name": "Mia Huang",
       "avatar": "",
-      "title": "M.S. Student",
-      "cohort": "2025 Cohort",
-      "graduationYear": 2027,
-      "email": "",
-      "website": "",
-      "bio": "Mia works on accessibility analysis of public services with network-based GIS methods.",
-      "interests": ["GIS", "Network Analysis", "Urban Planning"],
-      "publications": [],
-      "timeline": [
-        { "type": "education", "period": "2025 – Present", "role": "M.S. Student", "organization": "National Dong Hwa University", "description": "" },
-        { "type": "education", "period": "2021 – 2025", "role": "B.S. in Geography", "organization": "Example University", "description": "" }
-      ]
+      "degree": "M.S.",
+      "email": "mia.huang@example.edu"
     },
     {
       "id": "sophie-wang",
       "category": "students",
       "name": "Sophie Wang",
       "avatar": "",
-      "title": "M.S.",
-      "cohort": "2020 Cohort",
+      "degree": "M.S.",
       "graduationYear": 2022,
-      "currentAffiliation": "Data Scientist, Example Mapping Co.",
-      "email": "",
-      "website": "",
-      "bio": "Sophie's thesis examined multi-sensor shoreline change detection along the eastern coast.",
-      "interests": ["Remote Sensing", "Coastal Geomorphology"],
+      "currentPosition": "Data Scientist",
+      "currentCompany": "Example Mapping Co.",
+      "email": "sophie.wang@example.com",
       "publications": [
         {
           "title": "Multi-sensor fusion for shoreline change detection",
@@ -138,8 +124,8 @@
         }
       ],
       "timeline": [
-        { "type": "experience", "period": "2022 – Present", "role": "Data Scientist", "organization": "Example Mapping Co.", "description": "" },
-        { "type": "education", "period": "2020 – 2022", "role": "M.S. Student", "organization": "National Dong Hwa University", "description": "" }
+        { "type": "experience", "period": "2022 – Present", "role": "Data Scientist", "organization": "Example Mapping Co.", "description": "Builds geospatial machine-learning pipelines." },
+        { "type": "experience", "period": "2021 – 2022", "role": "GIS Intern", "organization": "Example Survey Office", "description": "" }
       ]
     },
     {
@@ -147,18 +133,23 @@
       "category": "students",
       "name": "Daniel Lee",
       "avatar": "",
-      "title": "M.S.",
-      "cohort": "2017 Cohort",
+      "degree": "Ph.D.",
       "graduationYear": 2019,
-      "currentAffiliation": "GIS Specialist, Example City Government",
-      "email": "",
-      "website": "",
-      "bio": "Daniel's thesis evaluated public transit accessibility using network analysis.",
-      "interests": ["GIS", "Network Analysis"],
-      "publications": [],
+      "currentPosition": "Assistant Professor",
+      "currentCompany": "Example University",
+      "email": "daniel.lee@example.edu",
+      "publications": [
+        {
+          "title": "Measuring public transit accessibility with network analysis",
+          "authors": "D. Lee, A. Morgan",
+          "venue": "Journal of Transport Geography",
+          "year": 2019,
+          "links": { "doi": "https://doi.org/10.0000/example.2019.042", "pdf": "", "arxiv": "" }
+        }
+      ],
       "timeline": [
-        { "type": "experience", "period": "2019 – Present", "role": "GIS Specialist", "organization": "Example City Government", "description": "" },
-        { "type": "education", "period": "2017 – 2019", "role": "M.S. Student", "organization": "National Dong Hwa University", "description": "" }
+        { "type": "experience", "period": "2021 – Present", "role": "Assistant Professor", "organization": "Example University", "description": "" },
+        { "type": "experience", "period": "2019 – 2021", "role": "GIS Specialist", "organization": "Example City Government", "description": "" }
       ]
     }
   ]

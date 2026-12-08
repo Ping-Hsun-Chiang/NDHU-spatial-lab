@@ -15,6 +15,7 @@
 body { margin: 0; background: var(--bg); color: var(--text); line-height: 1.6; }
 a { color: var(--accent); }
 .container { width: min(1120px, 100% - 2rem); margin-inline: auto; }
+[hidden] { display: none !important; }
 .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
 /* Header */
@@ -66,11 +67,15 @@ button.tag[aria-pressed="true"] { background: var(--accent); border-color: var(-
 .card-meta { font-size: .82rem; color: var(--muted); margin: 0; }
 .card-meta strong { color: var(--text); font-weight: 600; }
 .card-tags { display: flex; flex-wrap: wrap; gap: .35rem; }
-.group-heading { grid-column: 1 / -1; margin: 1rem 0 0; display: flex; align-items: center; gap: .5rem; }
+.group-heading { grid-column: 1 / -1; margin: 1.25rem 0 0; display: flex; align-items: center; gap: .5rem; font-size: 1.25rem; padding-bottom: .4rem; border-bottom: 2px solid var(--accent-soft); }
 .group-heading:first-child { margin-top: 0; }
-.group-heading-2 { font-size: 1.25rem; padding-bottom: .4rem; border-bottom: 2px solid var(--accent-soft); }
-.group-heading-3 { font-size: .85rem; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin: .25rem 0 -.25rem; }
 .group-heading .count { font-size: .75rem; font-weight: 500; background: var(--accent-soft); color: var(--accent); border-radius: 999px; padding: 0 .5rem; }
+.member-card.static { cursor: default; }
+.member-card.static:hover { transform: none; border-color: var(--border); }
+.card-email { font-size: .85rem; overflow-wrap: anywhere; }
+.card-job { margin: 0; display: grid; gap: .1rem; font-size: .88rem; }
+.job-position { font-weight: 600; }
+.job-company { color: var(--muted); }
 .empty { grid-column: 1 / -1; text-align: center; color: var(--muted); padding: 3rem 0; }
 
 /* Avatar */

@@ -67,6 +67,31 @@
     return a.name.localeCompare(b.name);
   }
 
+  var DEGREE_ORDER = { "Ph.D.": 0, "M.S.": 1 };
+
+  function byDegreeThenName(a, b) {
+    var da = a.degree in DEGREE_ORDER ? DEGREE_ORDER[a.degree] : 9;
+    var db = b.degree in DEGREE_ORDER ? DEGREE_ORDER[b.degree] : 9;
+    return da - db || a.name.localeCompare(b.name);
+  }
+
+  /* Current position and company; falls back to the older single "currentAffiliation" field. */
+  function currentJob(m) {
+    return {
+      position: m.currentPosition || (m.currentCompany ? "" : m.currentAffiliation || ""),
+      company: m.currentCompany || ""
+    };
+  }
+
+  function emailHtml(email) {
+    return email ? '<a class="card-email" href="mailto:' + escapeHtml(email) + '">' + escapeHtml(email) + "</a>" : "";
+  }
+
+  /* Only alumni and non-student members have a detail view. */
+  function hasDetails(m) {
+    return m.category !== "students" || isAlumni(m);
+  }
+
   function membersInTab() {
     return state.members.filter(function (m) { return m.category === state.activeTab; });
   }
@@ -77,7 +102,8 @@
       if (tags.indexOf(tag) === -1) return false;
     }
     if (!state.query) return true;
-    var haystack = [member.name, member.title, member.cohort, member.bio, member.affiliation, member.currentAffiliation]
+    var haystack = [member.name, member.title, member.degree, member.cohort, member.bio, member.affiliation,
+      member.currentPosition, member.currentCompany, member.currentAffiliation, member.graduationYear]
       .concat(tags).join(" ").toLowerCase();
     return haystack.indexOf(state.query) !== -1;
   }
@@ -116,6 +142,9 @@
 
   /* ---------- Research interest filters ---------- */
   function renderTagFilters() {
+    var hideTags = state.activeTab === "students";
+    els.tagFilters.parentElement.hidden = hideTags;
+    if (hideTags) return;
     var counts = {};
     membersInTab().forEach(function (m) {
       (m.interests || []).forEach(function (t) { counts[t] = (counts[t] || 0) + 1; });
@@ -150,17 +179,35 @@
   });
 
   /* ---------- Member cards ---------- */
+
+  /* Current student: name, degree and email only; not clickable. */
+  function currentStudentCardHtml(m) {
+    return '<div class="member-card static">' +
+      '<div class="card-head">' + avatarHtml(m) + "<div>" +
+      '<h3 class="card-name">' + escapeHtml(m.name) + "</h3>" +
+      '<p class="card-title">' + escapeHtml(m.degree || "") + "</p></div></div>" +
+      emailHtml(m.email) + "</div>";
+  }
+
+  /* Alumni: name, degree, graduation year, current position and company; opens the detail view. */
+  function alumniCardHtml(m) {
+    var job = currentJob(m);
+    var degreeLine = [m.degree, m.graduationYear ? "Class of " + m.graduationYear : ""].filter(Boolean).join(" · ");
+    return '<button class="member-card" type="button" data-id="' + escapeHtml(m.id) + '" aria-haspopup="dialog">' +
+      '<div class="card-head">' + avatarHtml(m) + "<div>" +
+      '<h3 class="card-name">' + escapeHtml(m.name) + "</h3>" +
+      '<p class="card-title">' + escapeHtml(degreeLine) + "</p></div></div>" +
+      ((job.position || job.company)
+        ? '<p class="card-job">' + (job.position ? '<span class="job-position">' + escapeHtml(job.position) + "</span>" : "") +
+          (job.company ? '<span class="job-company">' + escapeHtml(job.company) + "</span>" : "") + "</p>"
+        : "") +
+      "</button>";
+  }
+
   function cardHtml(m) {
+    if (m.category === "students") return isAlumni(m) ? alumniCardHtml(m) : currentStudentCardHtml(m);
     var meta = "";
-    if (m.category === "students" && isAlumni(m)) {
-      meta = '<p class="card-meta"><strong>Graduated:</strong> ' + escapeHtml(m.graduationYear || "—") + "<br>" +
-        "<strong>Now:</strong> " + escapeHtml(m.currentAffiliation || "—") + "</p>";
-    } else if (m.category === "students") {
-      var lines = [];
-      if (m.cohort) lines.push("<strong>Cohort:</strong> " + escapeHtml(m.cohort));
-      if (m.graduationYear) lines.push("<strong>Expected Graduation:</strong> " + escapeHtml(m.graduationYear));
-      meta = lines.length ? '<p class="card-meta">' + lines.join("<br>") + "</p>" : "";
-    } else if (m.affiliation) {
+    if (m.affiliation) {
       meta = '<p class="card-meta">' + escapeHtml(m.affiliation) + "</p>";
     }
     var tags = (m.interests || []).map(function (t) { return '<span class="tag">' + escapeHtml(t) + "</span>"; }).join("");
@@ -171,30 +218,20 @@
       meta + '<div class="card-tags">' + tags + "</div></button>";
   }
 
-  function groupHeading(text, count, level) {
-    return '<h' + level + ' class="group-heading group-heading-' + level + '">' + escapeHtml(text) +
-      (count != null ? '<span class="count">' + count + "</span>" : "") + "</h" + level + ">";
+  function groupHeading(text, count) {
+    return '<h2 class="group-heading">' + escapeHtml(text) + '<span class="count">' + count + "</span></h2>";
   }
 
-  /* Students tab: current students first, then alumni grouped by graduation year (newest first). */
+  /* Students tab: current students first, then alumni sorted by graduation year (newest first). */
   function studentsHtml(list) {
-    var current = list.filter(function (m) { return !isAlumni(m); }).sort(byGraduationDesc);
+    var current = list.filter(function (m) { return !isAlumni(m); }).sort(byDegreeThenName);
     var alumni = list.filter(isAlumni).sort(byGraduationDesc);
     var html = "";
     if (current.length) {
-      html += groupHeading("Current Students", current.length, 2) + current.map(cardHtml).join("");
+      html += groupHeading("Current Students", current.length) + current.map(cardHtml).join("");
     }
     if (alumni.length) {
-      html += groupHeading("Alumni", alumni.length, 2);
-      var lastYear = null;
-      alumni.forEach(function (m) {
-        var year = m.graduationYear ? "Graduated in " + m.graduationYear : "Graduation year not specified";
-        if (year !== lastYear) {
-          html += groupHeading(year, null, 3);
-          lastYear = year;
-        }
-        html += cardHtml(m);
-      });
+      html += groupHeading("Alumni", alumni.length) + alumni.map(cardHtml).join("");
     }
     return html;
   }
@@ -234,49 +271,66 @@
     }).join("") + "</ol>";
   }
 
-  function timelineHtml(items) {
-    if (!items || !items.length) return '<p class="muted">No timeline entries yet.</p>';
+  function timelineHtml(items, hideKind) {
+    if (!items || !items.length) return '<p class="muted">No entries yet.</p>';
     return '<ul class="timeline">' + items.map(function (t) {
       var kind = t.type === "education" ? "Education" : "Experience";
       return '<li class="' + (t.type === "education" ? "education" : "experience") + '">' +
         '<div class="tl-period">' + escapeHtml(t.period || "") + "</div>" +
         '<div><span class="tl-role">' + escapeHtml(t.role || "") + "</span>" +
-        '<span class="tl-kind">' + kind + "</span></div>" +
+        (hideKind ? "" : '<span class="tl-kind">' + kind + "</span>") + "</div>" +
         '<div class="muted">' + escapeHtml(t.organization || "") + "</div>" +
         (t.description ? '<p class="tl-desc">' + escapeHtml(t.description) + "</p>" : "") + "</li>";
     }).join("") + "</ul>";
   }
 
+  /* Alumni detail: degree, graduation year, current job, email, publications and work experience. */
+  function alumniDialogHtml(m) {
+    var job = currentJob(m);
+    var experience = (m.timeline || []).filter(function (t) { return t.type !== "education"; });
+    return '<div class="profile-head">' + avatarHtml(m, "lg") + "<div>" +
+      '<h2 id="dialog-name">' + escapeHtml(m.name) + "</h2>" +
+      "<p>" + escapeHtml(m.degree || "") + (m.degree ? " · " : "") + "Alumni</p>" +
+      (m.email ? '<div class="profile-links"><a href="mailto:' + escapeHtml(m.email) + '">' + escapeHtml(m.email) + "</a></div>" : "") +
+      "</div></div>" +
+      '<div class="alumni-box">' +
+      "<div><span>Degree</span>" + escapeHtml(m.degree || "—") + "</div>" +
+      "<div><span>Graduation Year</span>" + escapeHtml(m.graduationYear || "—") + "</div>" +
+      "<div><span>Current Position</span>" + escapeHtml(job.position || "—") + "</div>" +
+      "<div><span>Company</span>" + escapeHtml(job.company || "—") + "</div></div>" +
+      "<h3>Publications</h3>" + publicationsHtml(m.publications) +
+      "<h3>Experience</h3>" + timelineHtml(experience, true);
+  }
+
   function openMember(id, updateHash) {
     var m = state.members.find(function (x) { return x.id === id; });
-    if (!m) return;
+    if (!m || !hasDetails(m)) return;
+    if (m.category === "students") {
+      dialogContent.innerHTML = alumniDialogHtml(m);
+      showDialog(id, updateHash);
+      return;
+    }
     var category = state.categories.find(function (c) { return c.id === m.category; });
     var links = [
       m.email ? '<a href="mailto:' + escapeHtml(m.email) + '">Email</a>' : "",
       linkHtml(m.website, "Website")
     ].join("");
-    var isStudent = m.category === "students";
-    var alumni = "";
-    if (isStudent && isAlumni(m)) {
-      alumni = '<div class="alumni-box"><div><span>Graduation Year</span>' + escapeHtml(m.graduationYear || "—") + "</div>" +
-        "<div><span>Current Affiliation</span>" + escapeHtml(m.currentAffiliation || "—") + "</div></div>";
-    } else if (isStudent && m.graduationYear) {
-      alumni = '<div class="alumni-box"><div><span>Expected Graduation</span>' + escapeHtml(m.graduationYear) + "</div></div>";
-    }
-    var roleLabel = isStudent ? (isAlumni(m) ? "Alumni" : "Current Student") : (category ? category.label : "");
     dialogContent.innerHTML =
       '<div class="profile-head">' + avatarHtml(m, "lg") + "<div>" +
       '<h2 id="dialog-name">' + escapeHtml(m.name) + "</h2>" +
-      "<p>" + escapeHtml(m.title || "") + (roleLabel ? " · " + escapeHtml(roleLabel) : "") + "</p>" +
+      "<p>" + escapeHtml(m.title || "") + (category ? " · " + escapeHtml(category.label) : "") + "</p>" +
       (m.cohort ? "<p>Cohort: " + escapeHtml(m.cohort) + "</p>" : "") +
       (m.affiliation ? "<p>" + escapeHtml(m.affiliation) + "</p>" : "") +
       (links ? '<div class="profile-links">' + links + "</div>" : "") + "</div></div>" +
-      alumni +
       (m.bio ? "<p>" + escapeHtml(m.bio) + "</p>" : "") +
       "<h3>Research Interests</h3>" +
       '<div class="card-tags">' + (m.interests || []).map(function (t) { return '<span class="tag">' + escapeHtml(t) + "</span>"; }).join("") + "</div>" +
       "<h3>Publications</h3>" + publicationsHtml(m.publications) +
       "<h3>Experience &amp; Education</h3>" + timelineHtml(m.timeline);
+    showDialog(id, updateHash);
+  }
+
+  function showDialog(id, updateHash) {
     if (!dialog.open) dialog.showModal();
     dialog.scrollTop = 0;
     if (updateHash !== false) history.replaceState(null, "", "#member=" + encodeURIComponent(id));
@@ -294,7 +348,7 @@
     if (e.target === dialog) closeMember();
   });
   els.grid.addEventListener("click", function (e) {
-    var card = e.target.closest(".member-card");
+    var card = e.target.closest("button.member-card");
     if (card) openMember(card.dataset.id);
   });
 
@@ -303,7 +357,7 @@
     if (!match) return;
     var id = decodeURIComponent(match[1]);
     var m = state.members.find(function (x) { return x.id === id; });
-    if (!m) return;
+    if (!m || !hasDetails(m)) return;
     if (m.category !== state.activeTab) setTab(m.category);
     openMember(id, false);
   }
