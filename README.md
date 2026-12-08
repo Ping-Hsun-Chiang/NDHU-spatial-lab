@@ -21,7 +21,9 @@ Live site: https://ping-hsun-chiang.github.io/NDHU-spatial-lab/
 │   ├── css/style.css       # Styles
 │   ├── js/app.js           # Rendering, tabs, filters, dialog
 │   └── img/avatars/        # Member photos
-└── data/members.json       # All member content
+├── data/members.json       # All member content
+├── tools/dev-server.js     # Local live-reload preview server
+└── preview.bat             # Windows shortcut for the preview server
 ```
 
 Content lives only in `data/members.json`; the layout never needs to change when members are added.
@@ -73,11 +75,21 @@ Empty fields are hidden automatically. To rename or reorder tabs, edit the `cate
 
 ## Local preview
 
-The page loads JSON with `fetch`, so it must be served over HTTP rather than opened as a file:
+The page loads JSON with `fetch`, so it must be served over HTTP rather than opened as a file.
+
+**Live reload (recommended)**: requires Node.js, no packages to install.
 
 ```bash
-python -m http.server 8000
-# then open http://localhost:8000
+node tools/dev-server.js        # http://localhost:8000
+```
+
+On Windows you can also double-click `preview.bat`, which starts the server and opens the browser.
+The browser reloads automatically whenever a file is saved, and the terminal reports JSON syntax errors in `data/members.json`.
+
+**Without Node.js**
+
+```bash
+python -m http.server 8000      # refresh the browser manually
 ```
 
 ## Deployment (GitHub Pages)
