@@ -153,6 +153,99 @@
       : '<p class="empty">No members match the current filters.</p>';
   }
 
+  /* ---------- Member detail dialog ---------- */
+  var dialog = document.getElementById("member-dialog");
+  var dialogContent = document.getElementById("dialog-content");
+
+  function linkHtml(url, label) {
+    return url ? '<a href="' + escapeHtml(url) + '" target="_blank" rel="noopener">' + label + "</a>" : "";
+  }
+
+  function publicationsHtml(pubs) {
+    if (!pubs || !pubs.length) return '<p class="muted">No publications listed yet.</p>';
+    var sorted = pubs.slice().sort(function (a, b) { return (b.year || 0) - (a.year || 0); });
+    return '<ol class="pub-list">' + sorted.map(function (p) {
+      var l = p.links || {};
+      var links = linkHtml(l.doi, "DOI") + linkHtml(l.pdf, "PDF") + linkHtml(l.arxiv, "arXiv");
+      return "<li>" +
+        '<div class="pub-title">' + escapeHtml(p.title) + "</div>" +
+        '<div class="pub-meta">' + escapeHtml(p.authors || "") +
+        (p.venue ? " · <em>" + escapeHtml(p.venue) + "</em>" : "") +
+        (p.year ? " · " + escapeHtml(p.year) : "") + "</div>" +
+        (links ? '<div class="pub-links">' + links + "</div>" : "") + "</li>";
+    }).join("") + "</ol>";
+  }
+
+  function timelineHtml(items) {
+    if (!items || !items.length) return '<p class="muted">No timeline entries yet.</p>';
+    return '<ul class="timeline">' + items.map(function (t) {
+      var kind = t.type === "education" ? "Education" : "Experience";
+      return '<li class="' + (t.type === "education" ? "education" : "experience") + '">' +
+        '<div class="tl-period">' + escapeHtml(t.period || "") + "</div>" +
+        '<div><span class="tl-role">' + escapeHtml(t.role || "") + "</span>" +
+        '<span class="tl-kind">' + kind + "</span></div>" +
+        '<div class="muted">' + escapeHtml(t.organization || "") + "</div>" +
+        (t.description ? '<p class="tl-desc">' + escapeHtml(t.description) + "</p>" : "") + "</li>";
+    }).join("") + "</ul>";
+  }
+
+  function openMember(id, updateHash) {
+    var m = state.members.find(function (x) { return x.id === id; });
+    if (!m) return;
+    var category = state.categories.find(function (c) { return c.id === m.category; });
+    var links = [
+      m.email ? '<a href="mailto:' + escapeHtml(m.email) + '">Email</a>' : "",
+      linkHtml(m.website, "Website")
+    ].join("");
+    var alumni = m.category === "alumni"
+      ? '<div class="alumni-box"><div><span>Graduation Year</span>' + escapeHtml(m.graduationYear || "—") + "</div>" +
+        "<div><span>Current Affiliation</span>" + escapeHtml(m.currentAffiliation || "—") + "</div></div>"
+      : "";
+    dialogContent.innerHTML =
+      '<div class="profile-head">' + avatarHtml(m, "lg") + "<div>" +
+      '<h2 id="dialog-name">' + escapeHtml(m.name) + "</h2>" +
+      "<p>" + escapeHtml(m.title || "") + (category ? " · " + escapeHtml(category.label) : "") + "</p>" +
+      (m.cohort ? "<p>Cohort: " + escapeHtml(m.cohort) + "</p>" : "") +
+      (m.affiliation ? "<p>" + escapeHtml(m.affiliation) + "</p>" : "") +
+      (links ? '<div class="profile-links">' + links + "</div>" : "") + "</div></div>" +
+      alumni +
+      (m.bio ? "<p>" + escapeHtml(m.bio) + "</p>" : "") +
+      "<h3>Research Interests</h3>" +
+      '<div class="card-tags">' + (m.interests || []).map(function (t) { return '<span class="tag">' + escapeHtml(t) + "</span>"; }).join("") + "</div>" +
+      "<h3>Publications</h3>" + publicationsHtml(m.publications) +
+      "<h3>Experience &amp; Education</h3>" + timelineHtml(m.timeline);
+    if (!dialog.open) dialog.showModal();
+    dialog.scrollTop = 0;
+    if (updateHash !== false) history.replaceState(null, "", "#member=" + encodeURIComponent(id));
+  }
+
+  function closeMember() {
+    if (dialog.open) dialog.close();
+  }
+
+  dialog.addEventListener("close", function () {
+    if (location.hash.indexOf("#member=") === 0) history.replaceState(null, "", location.pathname + location.search);
+  });
+  dialog.querySelector(".dialog-close").addEventListener("click", closeMember);
+  dialog.addEventListener("click", function (e) {
+    if (e.target === dialog) closeMember();
+  });
+  els.grid.addEventListener("click", function (e) {
+    var card = e.target.closest(".member-card");
+    if (card) openMember(card.dataset.id);
+  });
+
+  function openFromHash() {
+    var match = location.hash.match(/^#member=(.+)$/);
+    if (!match) return;
+    var id = decodeURIComponent(match[1]);
+    var m = state.members.find(function (x) { return x.id === id; });
+    if (!m) return;
+    if (m.category !== state.activeTab) setTab(m.category);
+    openMember(id, false);
+  }
+  window.addEventListener("hashchange", openFromHash);
+
   /* ---------- Init ---------- */
   document.getElementById("year").textContent = new Date().getFullYear();
 
@@ -170,6 +263,7 @@
       renderTabs();
       renderTagFilters();
       renderGrid();
+      openFromHash();
     })
     .catch(function (err) {
       els.grid.innerHTML = '<p class="empty">Unable to load member data (' + escapeHtml(err.message) +
