@@ -174,9 +174,9 @@
       "avatar": "",
       "degree": "M.S.",
       "graduationDate": "2025.01",
-      "currentPosition": "",
-      "currentCompany": "",
-      "email": "",
+      "currentPosition": "CQE客戶品質工程師",
+      "currentCompany": "日月光半導體製造股份有限公司",
+      "email": "a951951a@gmail.com",
       "publications": [
         {
           "title": "Black-Box Function Variable Selection and Extreme Value Search",
@@ -186,7 +186,10 @@
           "links": { "doi": "", "pdf": "", "arxiv": "", "url": "https://hdl.handle.net/11296/w6da7z" }
         }
       ],
-      "timeline": []
+      "timeline": [
+        { "type": "experience", "period": "Apr 2026 – Present", "role": "CQE客戶品質工程師", "organization": "日月光半導體製造股份有限公司", "description": "" },
+        { "type": "experience", "period": "Nov 2025 – Apr 2026", "role": "製程工程師", "organization": "華泰電子股份有限公司", "description": "" }
+      ]
     },
     {
       "id": "yu-jin-wu",
@@ -237,9 +240,9 @@
       "avatar": "",
       "degree": "M.S.",
       "graduationDate": "2024.07",
-      "currentPosition": "",
-      "currentCompany": "",
-      "email": "",
+      "currentPosition": "高級工程師",
+      "currentCompany": "富采光電股份有限公司",
+      "email": "611011104@gms.ndhu.edu.tw",
       "publications": [
         {
           "title": "Using Comorbidity To Predict Attention Deficit Hyperactivity Disorder",
@@ -249,7 +252,9 @@
           "links": { "doi": "", "pdf": "", "arxiv": "", "url": "https://hdl.handle.net/11296/976864" }
         }
       ],
-      "timeline": []
+      "timeline": [
+        { "type": "experience", "period": "Jan 2025 – Present", "role": "高級工程師", "organization": "富采光電股份有限公司", "description": "" }
+      ]
     },
     {
       "id": "jia-yi-lin",
