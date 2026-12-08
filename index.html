@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Spatial Lab | Members</title>
+  <meta name="description" content="Spatial Lab at National Dong Hwa University: faculty, collaborators, students and alumni.">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="./">
+        <span class="brand-mark" aria-hidden="true">◎</span>
+        <span>Spatial Lab</span>
+      </a>
+      <nav class="site-nav" aria-label="Main">
+        <a href="#members" aria-current="page">Members</a>
+        <a href="#research">Research</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <h1>People of the Spatial Lab</h1>
+        <p>We study spatial data, remote sensing and geographic information science to understand how places change over time.</p>
+      </div>
+    </section>
+
+    <section id="members" class="container members">
+      <div class="tabs" role="tablist" aria-label="Member categories"></div>
+
+      <div class="toolbar">
+        <label class="search">
+          <span class="visually-hidden">Search members</span>
+          <input id="search" type="search" placeholder="Search by name or keyword…" autocomplete="off">
+        </label>
+        <div class="filter-group">
+          <span class="filter-label">Research Interests</span>
+          <div id="tag-filters" class="tag-filters" aria-label="Filter by research interest"></div>
+        </div>
+      </div>
+
+      <p id="result-count" class="result-count" aria-live="polite"></p>
+      <div id="member-grid" class="member-grid"></div>
+    </section>
+
+    <section id="research" class="container info-block">
+      <h2>Research</h2>
+      <p>Spatial statistics, remote sensing, GIS-based decision support, natural hazards and urban analytics.</p>
+    </section>
+
+    <section id="contact" class="container info-block">
+      <h2>Contact</h2>
+      <p>Spatial Lab, National Dong Hwa University, Hualien, Taiwan.</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">© <span id="year"></span> Spatial Lab, National Dong Hwa University</div>
+  </footer>
+
+  <dialog id="member-dialog" class="member-dialog" aria-labelledby="dialog-name">
+    <button class="dialog-close" type="button" aria-label="Close">×</button>
+    <div id="dialog-content"></div>
+  </dialog>
+
+  <script src="assets/js/app.js" defer></script>
+</body>
+</html>
