@@ -6,10 +6,11 @@ Live site: https://ping-hsun-chiang.github.io/NDHU-spatial-lab/
 
 ## Features
 
-- Member categories: **Faculty**, **Collaborators**, **Current Students** and **Alumni**, switchable with tabs
+- Member tabs: **Faculty**, **Collaborators** and **Students**
+- The Students tab lists **Current Students** first, then **Alumni** grouped by graduation year (most recent first)
 - Research-interest tag filters (multiple tags combine with AND) and keyword search
 - Member cards that open a detail dialog with bio, publications (DOI / PDF / arXiv links) and an experience & education timeline
-- Alumni show graduation year and current affiliation
+- Alumni show graduation year and current affiliation; current students show their expected graduation year
 - Deep links to a profile, e.g. `index.html#member=alex-morgan`
 
 ## Project structure
@@ -39,7 +40,8 @@ Add an object to the `members` array in `data/members.json`:
   "name": "Jane Doe",
   "avatar": "assets/img/avatars/jane-doe.jpg",
   "title": "M.S. Student",
-  "cohort": "Class of 2026",
+  "cohort": "2026 Cohort",
+  "graduationYear": 2028,
   "affiliation": "",
   "email": "jane@example.edu",
   "website": "",
@@ -63,15 +65,21 @@ Add an object to the `members` array in `data/members.json`:
 | Field | Notes |
 | --- | --- |
 | `id` | Unique, URL-safe; used for deep links |
-| `category` | One of the `id`s in `categories`: `faculty`, `collaborators`, `students`, `alumni` |
+| `category` | One of the `id`s in `categories`: `faculty`, `collaborators`, `students` |
 | `avatar` | Optional image path; initials are shown when empty or missing |
-| `title` / `cohort` | Job title or degree; cohort for students and alumni |
+| `title` / `cohort` | Job title or degree; entry cohort for students, e.g. `2026 Cohort` |
 | `interests` | Research interests / expertise tags; used by the filters |
 | `publications[].links` | `doi`, `pdf`, `arxiv`; leave empty strings to hide a button |
 | `timeline[].type` | `education` or `experience` |
-| `graduationYear`, `currentAffiliation` | Alumni only |
+| `graduationYear` | Students: expected or actual graduation year (number) |
+| `currentAffiliation` | Alumni: current position, e.g. `Data Scientist, Example Co.` |
+| `status` | Optional: `current` or `alumni`, overrides the automatic rule below |
 
-Empty fields are hidden automatically. To rename or reorder tabs, edit the `categories` array.
+Empty fields are hidden automatically.
+
+### Current students vs. alumni
+
+All students use `"category": "students"`. A student is listed under **Alumni** when `graduationYear` is the current year or earlier, and under **Current Students** otherwise (including when no year is given). Set `"status": "current"` or `"status": "alumni"` to override this, for example when a student is delayed or graduates early. Both sections are sorted by graduation year, so earlier graduates appear lower on the page. To rename or reorder tabs, edit the `categories` array.
 
 ## Local preview
 
