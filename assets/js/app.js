@@ -286,6 +286,11 @@
     }).join("") + "</ul>";
   }
 
+  /* One labelled value in the alumni info box; omitted when empty. */
+  function infoItem(label, value) {
+    return value ? "<div><span>" + label + "</span>" + escapeHtml(value) + "</div>" : "";
+  }
+
   /* Alumni detail: degree, graduation year, current job, email, publications and work experience. */
   function alumniDialogHtml(m) {
     var job = currentJob(m);
@@ -296,12 +301,12 @@
       (m.email ? '<div class="profile-links"><a href="mailto:' + escapeHtml(m.email) + '">' + escapeHtml(m.email) + "</a></div>" : "") +
       "</div></div>" +
       '<div class="alumni-box">' +
-      "<div><span>Degree</span>" + escapeHtml(m.degree || "—") + "</div>" +
-      "<div><span>Graduation Year</span>" + escapeHtml(m.graduationYear || "—") + "</div>" +
-      "<div><span>Current Position</span>" + escapeHtml(job.position || "—") + "</div>" +
-      "<div><span>Company</span>" + escapeHtml(job.company || "—") + "</div></div>" +
-      "<h3>Publications</h3>" + publicationsHtml(m.publications) +
-      "<h3>Experience</h3>" + timelineHtml(experience, true);
+      infoItem("Degree", m.degree) +
+      infoItem("Graduation Year", m.graduationYear) +
+      infoItem("Current Position", job.position) +
+      infoItem("Company", job.company) + "</div>" +
+      ((m.publications || []).length ? "<h3>Publications</h3>" + publicationsHtml(m.publications) : "") +
+      (experience.length ? "<h3>Experience</h3>" + timelineHtml(experience, true) : "");
   }
 
   function openMember(id, updateHash) {
