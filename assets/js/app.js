@@ -229,6 +229,8 @@
     var html = "";
     if (current.length) {
       html += groupHeading("Current Students", current.length) + current.map(cardHtml).join("");
+    } else if (!state.query) {
+      html += groupHeading("Current Students", 0) + '<p class="empty-section">No current students at the moment.</p>';
     }
     if (alumni.length) {
       html += groupHeading("Alumni", alumni.length) + alumni.map(cardHtml).join("");
@@ -239,7 +241,7 @@
   function renderGrid() {
     var list = membersInTab().filter(matchesFilters);
     els.count.textContent = list.length + (list.length === 1 ? " member" : " members");
-    if (!list.length) {
+    if (!list.length && (state.query || state.activeTab !== "students")) {
       els.grid.innerHTML = '<p class="empty">No members match the current filters.</p>';
     } else if (state.activeTab === "students") {
       els.grid.innerHTML = studentsHtml(list);
@@ -261,7 +263,7 @@
     var sorted = pubs.slice().sort(function (a, b) { return (b.year || 0) - (a.year || 0); });
     return '<ol class="pub-list">' + sorted.map(function (p) {
       var l = p.links || {};
-      var links = linkHtml(l.doi, "DOI") + linkHtml(l.pdf, "PDF") + linkHtml(l.arxiv, "arXiv");
+      var links = linkHtml(l.doi, "DOI") + linkHtml(l.pdf, "PDF") + linkHtml(l.arxiv, "arXiv") + linkHtml(l.url, "Link");
       return "<li>" +
         '<div class="pub-title">' + escapeHtml(p.title) + "</div>" +
         '<div class="pub-meta">' + escapeHtml(p.authors || "") +

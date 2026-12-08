@@ -76,6 +76,7 @@ button.tag[aria-pressed="true"] { background: var(--accent); border-color: var(-
 .card-job { margin: 0; display: grid; gap: .1rem; font-size: .88rem; }
 .job-position { font-weight: 600; }
 .job-company { color: var(--muted); }
+.empty-section { grid-column: 1 / -1; margin: 0; color: var(--muted); font-size: .9rem; }
 .empty { grid-column: 1 / -1; text-align: center; color: var(--muted); padding: 3rem 0; }
 
 /* Avatar */

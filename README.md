@@ -109,7 +109,7 @@ Add `graduationYear` (plus the alumni fields) to a student entry when they gradu
 | `title` | Faculty / collaborators: job title |
 | `degree` | Students: `M.S.` or `Ph.D.` (Ph.D. students are listed first) |
 | `interests` | Faculty / collaborators: research-interest tags used by the filters |
-| `publications[].links` | `doi`, `pdf`, `arxiv`; leave empty strings to hide a button |
+| `publications[].links` | `doi`, `pdf`, `arxiv`, `url` (any other link, e.g. a thesis repository); leave empty strings to hide a button |
 | `timeline[].type` | `experience` or `education`; alumni pages show `experience` entries only |
 | `graduationYear` | Students: graduation year (number) |
 | `currentPosition`, `currentCompany` | Alumni: current job title and employer |
