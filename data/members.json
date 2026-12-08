@@ -357,9 +357,9 @@
       "timeline": []
     },
     {
-      "id": "lin-2020",
+      "id": "tzyy-shyang-lin",
       "category": "students",
-      "name": "林子祥",
+      "name": "Tzyy-Shyang Lin",
       "avatar": "",
       "degree": "M.S.",
       "graduationDate": "2020.07",
@@ -369,7 +369,7 @@
       "publications": [
         {
           "title": "Spatial Random Process Estimation via Two-stage Iterations",
-          "authors": "林子祥",
+          "authors": "T.-S. Lin",
           "venue": "M.S. Thesis, National Dong Hwa University",
           "year": 2020,
           "links": { "doi": "", "pdf": "", "arxiv": "", "url": "https://hdl.handle.net/11296/hk52rx" }
