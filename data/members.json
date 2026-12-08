@@ -82,74 +82,26 @@
       ]
     },
     {
-      "id": "ryan-patel",
+      "id": "ping-hsun-chiang",
       "category": "students",
-      "name": "Ryan Patel",
-      "avatar": "",
-      "degree": "Ph.D.",
-      "email": "ryan.patel@example.edu"
-    },
-    {
-      "id": "mia-huang",
-      "category": "students",
-      "name": "Mia Huang",
+      "name": "Ping-Hsun Chiang",
       "avatar": "",
       "degree": "M.S.",
-      "email": "mia.huang@example.edu"
-    },
-    {
-      "id": "sophie-wang",
-      "category": "students",
-      "name": "Sophie Wang",
-      "avatar": "",
-      "degree": "M.S.",
-      "graduationYear": 2022,
-      "currentPosition": "Data Scientist",
-      "currentCompany": "Example Mapping Co.",
-      "email": "sophie.wang@example.com",
+      "graduationYear": 2026,
+      "currentPosition": "Senior Software Design Engineer",
+      "currentCompany": "Delta Electronics, Inc.",
+      "email": "andrewchiang228@gmail.com",
       "publications": [
         {
-          "title": "Multi-sensor fusion for shoreline change detection",
-          "authors": "A. Morgan, S. Wang",
-          "venue": "Remote Sensing of Environment",
-          "year": 2023,
-          "links": { "doi": "https://doi.org/10.0000/example.2023.014", "pdf": "", "arxiv": "https://arxiv.org/abs/0000.00000" }
-        },
-        {
-          "title": "Shoreline dynamics from optical and SAR time series (M.S. Thesis)",
-          "authors": "S. Wang",
-          "venue": "National Dong Hwa University",
-          "year": 2022,
-          "links": { "doi": "", "pdf": "https://example.org/thesis.pdf", "arxiv": "" }
+          "title": "DeepKriging on the Sphere: Basis Adaptation for Spherical Data",
+          "authors": "P.-H. Chiang",
+          "venue": "M.S. Thesis, National Dong Hwa University",
+          "year": 2026,
+          "links": { "doi": "", "pdf": "", "arxiv": "", "url": "https://hdl.handle.net/11296/w533y6" }
         }
       ],
       "timeline": [
-        { "type": "experience", "period": "2022 – Present", "role": "Data Scientist", "organization": "Example Mapping Co.", "description": "Builds geospatial machine-learning pipelines." },
-        { "type": "experience", "period": "2021 – 2022", "role": "GIS Intern", "organization": "Example Survey Office", "description": "" }
-      ]
-    },
-    {
-      "id": "daniel-lee",
-      "category": "students",
-      "name": "Daniel Lee",
-      "avatar": "",
-      "degree": "Ph.D.",
-      "graduationYear": 2019,
-      "currentPosition": "Assistant Professor",
-      "currentCompany": "Example University",
-      "email": "daniel.lee@example.edu",
-      "publications": [
-        {
-          "title": "Measuring public transit accessibility with network analysis",
-          "authors": "D. Lee, A. Morgan",
-          "venue": "Journal of Transport Geography",
-          "year": 2019,
-          "links": { "doi": "https://doi.org/10.0000/example.2019.042", "pdf": "", "arxiv": "" }
-        }
-      ],
-      "timeline": [
-        { "type": "experience", "period": "2021 – Present", "role": "Assistant Professor", "organization": "Example University", "description": "" },
-        { "type": "experience", "period": "2019 – 2021", "role": "GIS Specialist", "organization": "Example City Government", "description": "" }
+        { "type": "experience", "period": "Dec 2026 – Present", "role": "Senior Software Design Engineer", "organization": "Delta Electronics, Inc.", "description": "" }
       ]
     }
   ]
