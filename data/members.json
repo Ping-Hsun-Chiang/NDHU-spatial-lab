@@ -88,8 +88,8 @@
       "avatar": "",
       "degree": "M.S.",
       "graduationYear": 2026,
-      "currentPosition": "Senior Software Design Engineer",
-      "currentCompany": "Delta Electronics, Inc.",
+      "currentPosition": "軟體設計資深工程師",
+      "currentCompany": "台達電子工業股份有限公司",
       "email": "andrewchiang228@gmail.com",
       "publications": [
         {
@@ -101,7 +101,7 @@
         }
       ],
       "timeline": [
-        { "type": "experience", "period": "Dec 2026 – Present", "role": "Senior Software Design Engineer", "organization": "Delta Electronics, Inc.", "description": "" }
+        { "type": "experience", "period": "Dec 2026 – Present", "role": "軟體設計資深工程師", "organization": "台達電子工業股份有限公司", "description": "" }
       ]
     }
   ]
