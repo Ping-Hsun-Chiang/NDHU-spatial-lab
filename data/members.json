@@ -2,8 +2,7 @@
   "categories": [
     { "id": "faculty", "label": "Faculty" },
     { "id": "collaborators", "label": "Collaborators" },
-    { "id": "students", "label": "Current Students" },
-    { "id": "alumni", "label": "Alumni" }
+    { "id": "students", "label": "Students" }
   ],
   "members": [
     {
@@ -70,7 +69,8 @@
       "name": "Ryan Patel",
       "avatar": "",
       "title": "Ph.D. Student",
-      "cohort": "Class of 2023",
+      "cohort": "2023 Cohort",
+      "graduationYear": 2028,
       "email": "",
       "website": "",
       "bio": "Ryan studies spatio-temporal modelling of landslide susceptibility using UAV photogrammetry and machine learning.",
@@ -96,7 +96,8 @@
       "name": "Mia Huang",
       "avatar": "",
       "title": "M.S. Student",
-      "cohort": "Class of 2025",
+      "cohort": "2025 Cohort",
+      "graduationYear": 2027,
       "email": "",
       "website": "",
       "bio": "Mia works on accessibility analysis of public services with network-based GIS methods.",
@@ -109,11 +110,11 @@
     },
     {
       "id": "sophie-wang",
-      "category": "alumni",
+      "category": "students",
       "name": "Sophie Wang",
       "avatar": "",
       "title": "M.S.",
-      "cohort": "Class of 2020",
+      "cohort": "2020 Cohort",
       "graduationYear": 2022,
       "currentAffiliation": "Data Scientist, Example Mapping Co.",
       "email": "",
@@ -139,6 +140,25 @@
       "timeline": [
         { "type": "experience", "period": "2022 – Present", "role": "Data Scientist", "organization": "Example Mapping Co.", "description": "" },
         { "type": "education", "period": "2020 – 2022", "role": "M.S. Student", "organization": "National Dong Hwa University", "description": "" }
+      ]
+    },
+    {
+      "id": "daniel-lee",
+      "category": "students",
+      "name": "Daniel Lee",
+      "avatar": "",
+      "title": "M.S.",
+      "cohort": "2017 Cohort",
+      "graduationYear": 2019,
+      "currentAffiliation": "GIS Specialist, Example City Government",
+      "email": "",
+      "website": "",
+      "bio": "Daniel's thesis evaluated public transit accessibility using network analysis.",
+      "interests": ["GIS", "Network Analysis"],
+      "publications": [],
+      "timeline": [
+        { "type": "experience", "period": "2019 – Present", "role": "GIS Specialist", "organization": "Example City Government", "description": "" },
+        { "type": "education", "period": "2017 – 2019", "role": "M.S. Student", "organization": "National Dong Hwa University", "description": "" }
       ]
     }
   ]

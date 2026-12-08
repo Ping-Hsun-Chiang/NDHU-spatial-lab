@@ -41,6 +41,32 @@
       '" loading="lazy" onerror="this.outerHTML=this.dataset.fallback" data-fallback="' + escapeHtml(fallback) + '">';
   }
 
+  var THIS_YEAR = new Date().getFullYear();
+
+  /* A student is an alumnus when "status" says so, or when the graduation year has passed. */
+  function isAlumni(m) {
+    if (m.status === "alumni") return true;
+    if (m.status === "current") return false;
+    var year = Number(m.graduationYear);
+    return !!year && year <= THIS_YEAR;
+  }
+
+  /* Accept the legacy "alumni" category and fold it into "students". */
+  function normalizeMember(m) {
+    if (m.category === "alumni") {
+      m.category = "students";
+      if (!m.status) m.status = "alumni";
+    }
+    return m;
+  }
+
+  function byGraduationDesc(a, b) {
+    var ya = Number(a.graduationYear) || Infinity;
+    var yb = Number(b.graduationYear) || Infinity;
+    if (ya !== yb) return yb - ya;
+    return a.name.localeCompare(b.name);
+  }
+
   function membersInTab() {
     return state.members.filter(function (m) { return m.category === state.activeTab; });
   }
@@ -126,11 +152,14 @@
   /* ---------- Member cards ---------- */
   function cardHtml(m) {
     var meta = "";
-    if (m.category === "alumni") {
+    if (m.category === "students" && isAlumni(m)) {
       meta = '<p class="card-meta"><strong>Graduated:</strong> ' + escapeHtml(m.graduationYear || "—") + "<br>" +
         "<strong>Now:</strong> " + escapeHtml(m.currentAffiliation || "—") + "</p>";
-    } else if (m.cohort) {
-      meta = '<p class="card-meta"><strong>Cohort:</strong> ' + escapeHtml(m.cohort) + "</p>";
+    } else if (m.category === "students") {
+      var lines = [];
+      if (m.cohort) lines.push("<strong>Cohort:</strong> " + escapeHtml(m.cohort));
+      if (m.graduationYear) lines.push("<strong>Expected Graduation:</strong> " + escapeHtml(m.graduationYear));
+      meta = lines.length ? '<p class="card-meta">' + lines.join("<br>") + "</p>" : "";
     } else if (m.affiliation) {
       meta = '<p class="card-meta">' + escapeHtml(m.affiliation) + "</p>";
     }
@@ -142,15 +171,44 @@
       meta + '<div class="card-tags">' + tags + "</div></button>";
   }
 
+  function groupHeading(text, count, level) {
+    return '<h' + level + ' class="group-heading group-heading-' + level + '">' + escapeHtml(text) +
+      (count != null ? '<span class="count">' + count + "</span>" : "") + "</h" + level + ">";
+  }
+
+  /* Students tab: current students first, then alumni grouped by graduation year (newest first). */
+  function studentsHtml(list) {
+    var current = list.filter(function (m) { return !isAlumni(m); }).sort(byGraduationDesc);
+    var alumni = list.filter(isAlumni).sort(byGraduationDesc);
+    var html = "";
+    if (current.length) {
+      html += groupHeading("Current Students", current.length, 2) + current.map(cardHtml).join("");
+    }
+    if (alumni.length) {
+      html += groupHeading("Alumni", alumni.length, 2);
+      var lastYear = null;
+      alumni.forEach(function (m) {
+        var year = m.graduationYear ? "Graduated in " + m.graduationYear : "Graduation year not specified";
+        if (year !== lastYear) {
+          html += groupHeading(year, null, 3);
+          lastYear = year;
+        }
+        html += cardHtml(m);
+      });
+    }
+    return html;
+  }
+
   function renderGrid() {
     var list = membersInTab().filter(matchesFilters);
-    if (state.activeTab === "alumni") {
-      list.sort(function (a, b) { return (b.graduationYear || 0) - (a.graduationYear || 0); });
-    }
     els.count.textContent = list.length + (list.length === 1 ? " member" : " members");
-    els.grid.innerHTML = list.length
-      ? list.map(cardHtml).join("")
-      : '<p class="empty">No members match the current filters.</p>';
+    if (!list.length) {
+      els.grid.innerHTML = '<p class="empty">No members match the current filters.</p>';
+    } else if (state.activeTab === "students") {
+      els.grid.innerHTML = studentsHtml(list);
+    } else {
+      els.grid.innerHTML = list.map(cardHtml).join("");
+    }
   }
 
   /* ---------- Member detail dialog ---------- */
@@ -197,14 +255,19 @@
       m.email ? '<a href="mailto:' + escapeHtml(m.email) + '">Email</a>' : "",
       linkHtml(m.website, "Website")
     ].join("");
-    var alumni = m.category === "alumni"
-      ? '<div class="alumni-box"><div><span>Graduation Year</span>' + escapeHtml(m.graduationYear || "—") + "</div>" +
-        "<div><span>Current Affiliation</span>" + escapeHtml(m.currentAffiliation || "—") + "</div></div>"
-      : "";
+    var isStudent = m.category === "students";
+    var alumni = "";
+    if (isStudent && isAlumni(m)) {
+      alumni = '<div class="alumni-box"><div><span>Graduation Year</span>' + escapeHtml(m.graduationYear || "—") + "</div>" +
+        "<div><span>Current Affiliation</span>" + escapeHtml(m.currentAffiliation || "—") + "</div></div>";
+    } else if (isStudent && m.graduationYear) {
+      alumni = '<div class="alumni-box"><div><span>Expected Graduation</span>' + escapeHtml(m.graduationYear) + "</div></div>";
+    }
+    var roleLabel = isStudent ? (isAlumni(m) ? "Alumni" : "Current Student") : (category ? category.label : "");
     dialogContent.innerHTML =
       '<div class="profile-head">' + avatarHtml(m, "lg") + "<div>" +
       '<h2 id="dialog-name">' + escapeHtml(m.name) + "</h2>" +
-      "<p>" + escapeHtml(m.title || "") + (category ? " · " + escapeHtml(category.label) : "") + "</p>" +
+      "<p>" + escapeHtml(m.title || "") + (roleLabel ? " · " + escapeHtml(roleLabel) : "") + "</p>" +
       (m.cohort ? "<p>Cohort: " + escapeHtml(m.cohort) + "</p>" : "") +
       (m.affiliation ? "<p>" + escapeHtml(m.affiliation) + "</p>" : "") +
       (links ? '<div class="profile-links">' + links + "</div>" : "") + "</div></div>" +
@@ -256,7 +319,7 @@
     })
     .then(function (data) {
       state.categories = data.categories || [];
-      state.members = data.members || [];
+      state.members = (data.members || []).map(normalizeMember);
       if (state.categories.length && !state.categories.some(function (c) { return c.id === state.activeTab; })) {
         state.activeTab = state.categories[0].id;
       }
