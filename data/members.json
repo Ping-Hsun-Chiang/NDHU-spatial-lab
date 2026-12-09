@@ -297,7 +297,7 @@
         }
       ],
       "timeline": [
-        { "type": "experience", "period": "2022 – 2026", "role": "代理教師", "organization": "吉安國中、宜昌國中", "description": "" }
+        { "type": "experience", "period": "2022 – Present", "role": "代理教師", "organization": "宜昌國中", "description": "" }
       ]
     },
     {
@@ -341,6 +341,7 @@
         }
       ],
       "timeline": [
+        { "type": "experience", "period": "Aug 2023 – Present", "role": "應用系統課", "organization": "華邦電子股份有限公司", "description": "" },
         { "type": "experience", "period": "May 2022 – Jul 2023", "role": "設備系統整合課", "organization": "華邦電子股份有限公司", "description": "" }
       ]
     },
