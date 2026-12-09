@@ -116,7 +116,7 @@ Add `graduationDate` (plus the alumni fields) to a student entry when they gradu
 | `currentPosition`, `currentCompany` | Alumni: current job title and employer |
 | `status` | Optional: `current` or `alumni`, overrides the automatic rule below |
 
-Empty fields are hidden automatically. To rename or reorder tabs, edit the `categories` array. A category with `"display": "profile"` (Faculty by default) shows each member's full profile directly on the page instead of a card grid, and hides the search and filter bar.
+Empty fields are hidden automatically, and a tab with no members is hidden until someone is added to it. Publications are listed newest first; leave `year` as `null` for accepted / in-press papers to list them at the top. To rename or reorder tabs, edit the `categories` array. A category with `"display": "profile"` (Faculty by default) shows each member's full profile directly on the page instead of a card grid, and hides the search and filter bar.
 
 ### Current students vs. alumni
 
