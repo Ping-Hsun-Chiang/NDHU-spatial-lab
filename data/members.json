@@ -26,73 +26,73 @@
         },
         {
           "title": "Regularized nonlinear regression with dependent errors and its application to a biomechanical model",
-          "authors": "Hojun You, Kyubaek Yoon, Wei-Ying Wu, Jongeun Choi, Chae Young Lim",
-          "venue": "Annals of the Institute of Statistical Mathematics (accepted)",
-          "year": null,
-          "links": { "doi": "", "pdf": "", "arxiv": "" }
+          "authors": "H. You, K. Yoon, W.-Y. Wu, J. Choi and C. Y. Lim",
+          "venue": "Annals of the Institute of Statistical Mathematics, 76, 481–510",
+          "year": 2024,
+          "links": { "doi": "https://doi.org/10.1007/s10463-023-00895-1", "pdf": "", "arxiv": "https://arxiv.org/abs/2210.13550" }
         },
         {
-          "title": "Information Detection on the Spatial Varying Model",
-          "authors": "Tzyy-Shyang Lin and Wei-Ying Wu",
+          "title": "Information detection on the spatial varying model",
+          "authors": "T.-S. Lin and W.-Y. Wu",
           "venue": "Journal of the Chinese Statistical Association, 60, 233–260",
           "year": 2022,
           "links": { "doi": "", "pdf": "", "arxiv": "" }
         },
         {
           "title": "Conditions on which cokriging does not do better than kriging",
-          "authors": "Chae Young Lim and Wei-Ying Wu",
-          "venue": "Journal of Multivariate Analysis, 192",
+          "authors": "C. Y. Lim and W.-Y. Wu",
+          "venue": "Journal of Multivariate Analysis, 192, 105084",
           "year": 2022,
-          "links": { "doi": "", "pdf": "", "arxiv": "" }
+          "links": { "doi": "https://doi.org/10.1016/j.jmva.2022.105084", "pdf": "", "arxiv": "" }
         },
         {
-          "title": "Regularized Nonlinear Regression for Simultaneously Selecting and Estimating Key Model Parameters",
-          "authors": "Jongeun Choi, Kyubaek Yoon, Chae Young Lim, Hojun You, Wei-Ying Wu",
-          "venue": "Engineering Applications of Artificial Intelligence, 2267–2290",
+          "title": "Regularized nonlinear regression for simultaneously selecting and estimating key model parameters: Application to head-neck position tracking",
+          "authors": "K. Yoon, H. You, W.-Y. Wu, C. Y. Lim, J. Choi, et al.",
+          "venue": "Engineering Applications of Artificial Intelligence, 113, 104974",
           "year": 2022,
-          "links": { "doi": "", "pdf": "", "arxiv": "" }
+          "links": { "doi": "https://doi.org/10.1016/j.engappai.2022.104974", "pdf": "", "arxiv": "https://arxiv.org/abs/2104.11426" }
         },
         {
-          "title": "The information detection for the Generalized Additive Model",
+          "title": "The information detection for the generalized additive model",
           "authors": "S.-T. Huang and W.-Y. Wu",
-          "venue": "Journal of Statistical Computation and Simulation, 90, 2267–2290",
-          "year": 2022,
-          "links": { "doi": "", "pdf": "", "arxiv": "" }
+          "venue": "Journal of Statistical Computation and Simulation, 90(12), 2267–2290",
+          "year": 2020,
+          "links": { "doi": "https://doi.org/10.1080/00949655.2020.1774883", "pdf": "", "arxiv": "" }
         },
         {
-          "title": "Adaptively Weighted Group Lasso for Semiparametric Quantile Regression Models",
+          "title": "Adaptively weighted group Lasso for semiparametric quantile regression models",
           "authors": "T. Honda, C.-K. Ing and W.-Y. Wu",
-          "venue": "Bernoulli, 25, 3311–3338",
+          "venue": "Bernoulli, 25(4B), 3311–3338",
           "year": 2019,
-          "links": { "doi": "", "pdf": "", "arxiv": "" }
+          "links": { "doi": "https://doi.org/10.3150/18-BEJ1091", "pdf": "", "arxiv": "" }
         },
         {
-          "title": "Numerical Instability of Calculating Inverse of Spatial Covariance Matrices",
+          "title": "Numerical instability of calculating inverse of spatial covariance matrices",
           "authors": "C. Y. Lim, C.-H. Chen and W.-Y. Wu",
           "venue": "Statistics & Probability Letters, 129, 182–188",
           "year": 2017,
-          "links": { "doi": "", "pdf": "", "arxiv": "" }
+          "links": { "doi": "https://doi.org/10.1016/j.spl.2017.05.019", "pdf": "", "arxiv": "" }
         },
         {
-          "title": "Estimation of Smoothness of a Stationary Gaussian Random Field",
+          "title": "Estimation of smoothness of a stationary Gaussian random field",
           "authors": "W.-Y. Wu and C. Y. Lim",
           "venue": "Statistica Sinica, 26, 1729–1745",
           "year": 2016,
-          "links": { "doi": "", "pdf": "", "arxiv": "" }
+          "links": { "doi": "", "pdf": "", "arxiv": "", "url": "https://www3.stat.sinica.edu.tw/sstest/j26n4/J26N419/J26N419.html" }
         },
         {
           "title": "Anesthesia information management system-based near real-time decision support to manage intraoperative hypotension and hypertension",
           "authors": "B. G. Nair, M. Horibe, S. F. Newman, W.-Y. Wu, G. N. Peterson and H. A. Schwid",
           "venue": "Anesthesia & Analgesia, 118, 206–214",
           "year": 2014,
-          "links": { "doi": "", "pdf": "", "arxiv": "" }
+          "links": { "doi": "", "pdf": "", "arxiv": "", "url": "https://pubmed.ncbi.nlm.nih.gov/24247227/" }
         },
         {
           "title": "Tail estimation of the spectral density for a stationary Gaussian random field",
           "authors": "W.-Y. Wu, C. Y. Lim and Y. Xiao",
           "venue": "Journal of Multivariate Analysis, 116, 74–91",
           "year": 2013,
-          "links": { "doi": "", "pdf": "", "arxiv": "" }
+          "links": { "doi": "https://doi.org/10.1016/j.jmva.2012.11.014", "pdf": "", "arxiv": "" }
         },
         {
           "title": "Near real-time notification of gaps in cuff blood pressure recordings for improved patient monitoring",
@@ -106,7 +106,7 @@
           "authors": "W.-Y. Wu, R.-L. Sheu and Ş. İ. Birbil",
           "venue": "Journal of Global Optimization, 42, 91–109",
           "year": 2008,
-          "links": { "doi": "", "pdf": "", "arxiv": "" }
+          "links": { "doi": "https://doi.org/10.1007/s10898-008-9285-y", "pdf": "", "arxiv": "" }
         }
       ],
       "timeline": [
