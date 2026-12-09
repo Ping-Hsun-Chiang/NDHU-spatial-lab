@@ -28,8 +28,11 @@ a { color: var(--accent); }
 .site-nav a:hover, .site-nav a[aria-current="page"] { color: var(--accent); }
 
 /* Hero */
-.hero { padding: 3rem 0 2rem; }
-.hero h1 { margin: 0 0 .5rem; font-size: clamp(1.75rem, 4vw, 2.5rem); }
+.hero { padding: 3.5rem 0 2.5rem; }
+.hero-inner { border-left: 5px solid var(--accent); padding-left: clamp(1rem, 3vw, 1.75rem); }
+.hero h1 { margin: 0 0 1rem; display: flex; flex-direction: column; gap: .35rem; }
+.hero-title { font-size: clamp(2.5rem, 7vw, 4.25rem); font-weight: 800; line-height: 1.02; letter-spacing: -.025em; }
+.hero-subtitle { font-size: clamp(.95rem, 2.2vw, 1.3rem); font-weight: 600; color: var(--accent); text-transform: uppercase; letter-spacing: .12em; }
 .hero p { margin: 0; color: var(--muted); max-width: 60ch; }
 
 /* Tabs */
@@ -76,12 +79,28 @@ button.tag[aria-pressed="true"] { background: var(--accent); border-color: var(-
 .card-job { margin: 0; display: grid; gap: .1rem; font-size: .88rem; }
 .job-position { font-weight: 600; }
 .job-company { color: var(--muted); }
+/* Inline profile (Faculty) */
+.member-grid.profile-mode { grid-template-columns: 1fr; }
+.profile-panel { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow); padding: clamp(1.25rem, 3vw, 2.25rem); display: grid; gap: 2rem; }
+.profile-intro { display: flex; gap: clamp(1.25rem, 3vw, 2.5rem); align-items: center; }
+.profile-text { min-width: 0; }
+.profile-name { margin: 0; font-size: clamp(1.6rem, 3.5vw, 2.2rem); }
+.profile-title { margin: .15rem 0 0; font-size: 1.1rem; font-weight: 600; color: var(--accent); }
+.profile-affiliation { margin: .1rem 0 0; color: var(--muted); }
+.profile-panel .profile-links { margin-top: .75rem; }
+.profile-bio { margin: 1rem 0 0; max-width: 70ch; }
+.profile-tags { margin-top: 1rem; }
+.profile-sections { display: grid; grid-template-columns: 3fr 2fr; gap: 1.5rem 2.5rem; border-top: 1px solid var(--border); padding-top: 1.5rem; }
+.profile-sections > section:only-child { grid-column: 1 / -1; }
+@media (max-width: 860px) { .profile-sections { grid-template-columns: 1fr; } }
+.profile-sections h3 { margin: 0 0 .75rem; font-size: .9rem; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
 .empty-section { grid-column: 1 / -1; margin: 0; color: var(--muted); font-size: .9rem; }
 .empty { grid-column: 1 / -1; text-align: center; color: var(--muted); padding: 3rem 0; }
 
 /* Avatar */
 .avatar { flex: none; width: 56px; height: 56px; border-radius: 50%; object-fit: cover; background: var(--accent-soft); color: var(--accent); display: grid; place-items: center; font-weight: 700; }
 .avatar.lg { width: 96px; height: 96px; font-size: 1.6rem; }
+.avatar.xl { width: 168px; height: 168px; font-size: 2.6rem; }
 
 /* Dialog */
 .member-dialog { width: min(760px, 100% - 2rem); max-height: 88vh; border: 0; border-radius: var(--radius); padding: 2rem; box-shadow: 0 20px 50px rgba(0, 0, 0, .25); }
@@ -124,4 +143,7 @@ button.tag[aria-pressed="true"] { background: var(--accent); border-color: var(-
   .site-nav { gap: .8rem; font-size: .9rem; }
   .member-dialog { padding: 1.5rem 1.1rem; }
   .profile-head { flex-direction: column; align-items: flex-start; }
+  .profile-intro { flex-direction: column; align-items: flex-start; }
+  .avatar.xl { width: 120px; height: 120px; font-size: 2rem; }
+  .profile-sections { grid-template-columns: 1fr; }
 }

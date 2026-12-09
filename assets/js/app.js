@@ -17,7 +17,8 @@
     tagFilters: document.getElementById("tag-filters"),
     grid: document.getElementById("member-grid"),
     count: document.getElementById("result-count"),
-    search: document.getElementById("search")
+    search: document.getElementById("search"),
+    toolbar: document.querySelector(".toolbar")
   };
 
   function escapeHtml(value) {
@@ -34,7 +35,7 @@
   }
 
   function avatarHtml(member, size) {
-    var cls = "avatar" + (size === "lg" ? " lg" : "");
+    var cls = "avatar" + (size ? " " + size : "");
     var fallback = '<span class="' + cls + '" aria-hidden="true">' + escapeHtml(initials(member.name)) + "</span>";
     if (!member.avatar) return fallback;
     return '<img class="' + cls + '" src="' + escapeHtml(member.avatar) + '" alt="' + escapeHtml(member.name) +
@@ -115,8 +116,15 @@
     return email ? '<a class="card-email" href="mailto:' + escapeHtml(email) + '">' + escapeHtml(email) + "</a>" : "";
   }
 
-  /* Only alumni and non-student members have a detail view. */
+  /* Categories with "display": "profile" show full profiles inline instead of cards. */
+  function isProfileCategory(id) {
+    var cat = state.categories.find(function (c) { return c.id === id; });
+    return !!cat && cat.display === "profile";
+  }
+
+  /* Alumni and collaborators open a detail dialog; current students and inline profiles do not. */
   function hasDetails(m) {
+    if (isProfileCategory(m.category)) return false;
     return m.category !== "students" || isAlumni(m);
   }
 
@@ -239,7 +247,7 @@
     if (m.affiliation) {
       meta = '<p class="card-meta">' + escapeHtml(m.affiliation) + "</p>";
     }
-    var tags = (m.interests || []).map(function (t) { return '<span class="tag">' + escapeHtml(t) + "</span>"; }).join("");
+    var tags = tagsHtml(m.interests);
     return '<button class="member-card" type="button" data-id="' + escapeHtml(m.id) + '" aria-haspopup="dialog">' +
       '<div class="card-head">' + avatarHtml(m) + "<div>" +
       '<h3 class="card-name">' + escapeHtml(m.name) + "</h3>" +
@@ -268,6 +276,14 @@
   }
 
   function renderGrid() {
+    var profileMode = isProfileCategory(state.activeTab);
+    els.toolbar.hidden = profileMode;
+    els.count.hidden = profileMode;
+    els.grid.classList.toggle("profile-mode", profileMode);
+    if (profileMode) {
+      els.grid.innerHTML = membersInTab().map(profileHtml).join("");
+      return;
+    }
     var list = membersInTab().filter(matchesFilters);
     els.count.textContent = list.length + (list.length === 1 ? " member" : " members");
     if (!list.length && (state.query || state.activeTab !== "students")) {
@@ -338,6 +354,51 @@
       (experience.length ? "<h3>Experience</h3>" + timelineHtml(experience, true) : "");
   }
 
+  function tagsHtml(tags) {
+    return (tags || []).map(function (t) { return '<span class="tag">' + escapeHtml(t) + "</span>"; }).join("");
+  }
+
+  function contactLinksHtml(m) {
+    return [
+      m.email ? '<a href="mailto:' + escapeHtml(m.email) + '">' + escapeHtml(m.email) + "</a>" : "",
+      linkHtml(m.website, "Website")
+    ].join("");
+  }
+
+  /* Interests, publications and timeline; each section is omitted when empty. */
+  function profileSectionsHtml(m, headingTag) {
+    var h = headingTag || "h3";
+    var parts = [];
+    if ((m.interests || []).length) {
+      parts.push("<section><" + h + ">Research Interests</" + h + '><div class="card-tags">' + tagsHtml(m.interests) + "</div></section>");
+    }
+    if ((m.publications || []).length) {
+      parts.push("<section><" + h + ">Publications</" + h + ">" + publicationsHtml(m.publications) + "</section>");
+    }
+    if ((m.timeline || []).length) {
+      parts.push("<section><" + h + ">Experience &amp; Education</" + h + ">" + timelineHtml(m.timeline) + "</section>");
+    }
+    return parts.join("");
+  }
+
+  /* Full inline profile, used for categories shown without cards (e.g. Faculty). */
+  function profileHtml(m) {
+    var links = contactLinksHtml(m);
+    var sections = profileSectionsHtml({ publications: m.publications, timeline: m.timeline }, "h3");
+    return '<article class="profile-panel" id="member-' + escapeHtml(m.id) + '">' +
+      '<div class="profile-intro">' + avatarHtml(m, "xl") +
+      '<div class="profile-text">' +
+      '<h2 class="profile-name">' + escapeHtml(m.name) + "</h2>" +
+      (m.title ? '<p class="profile-title">' + escapeHtml(m.title) + "</p>" : "") +
+      (m.affiliation ? '<p class="profile-affiliation">' + escapeHtml(m.affiliation) + "</p>" : "") +
+      (links ? '<div class="profile-links">' + links + "</div>" : "") +
+      (m.bio ? '<p class="profile-bio">' + escapeHtml(m.bio) + "</p>" : "") +
+      ((m.interests || []).length ? '<div class="card-tags profile-tags">' + tagsHtml(m.interests) + "</div>" : "") +
+      "</div></div>" +
+      (sections ? '<div class="profile-sections">' + sections + "</div>" : "") +
+      "</article>";
+  }
+
   function openMember(id, updateHash) {
     var m = state.members.find(function (x) { return x.id === id; });
     if (!m || !hasDetails(m)) return;
@@ -347,10 +408,7 @@
       return;
     }
     var category = state.categories.find(function (c) { return c.id === m.category; });
-    var links = [
-      m.email ? '<a href="mailto:' + escapeHtml(m.email) + '">Email</a>' : "",
-      linkHtml(m.website, "Website")
-    ].join("");
+    var links = contactLinksHtml(m);
     dialogContent.innerHTML =
       '<div class="profile-head">' + avatarHtml(m, "lg") + "<div>" +
       '<h2 id="dialog-name">' + escapeHtml(m.name) + "</h2>" +
@@ -359,10 +417,7 @@
       (m.affiliation ? "<p>" + escapeHtml(m.affiliation) + "</p>" : "") +
       (links ? '<div class="profile-links">' + links + "</div>" : "") + "</div></div>" +
       (m.bio ? "<p>" + escapeHtml(m.bio) + "</p>" : "") +
-      "<h3>Research Interests</h3>" +
-      '<div class="card-tags">' + (m.interests || []).map(function (t) { return '<span class="tag">' + escapeHtml(t) + "</span>"; }).join("") + "</div>" +
-      "<h3>Publications</h3>" + publicationsHtml(m.publications) +
-      "<h3>Experience &amp; Education</h3>" + timelineHtml(m.timeline);
+      profileSectionsHtml(m, "h3");
     showDialog(id, updateHash);
   }
 
@@ -393,9 +448,14 @@
     if (!match) return;
     var id = decodeURIComponent(match[1]);
     var m = state.members.find(function (x) { return x.id === id; });
-    if (!m || !hasDetails(m)) return;
+    if (!m) return;
     if (m.category !== state.activeTab) setTab(m.category);
-    openMember(id, false);
+    if (isProfileCategory(m.category)) {
+      var el = document.getElementById("member-" + m.id);
+      if (el) el.scrollIntoView({ block: "start" });
+      return;
+    }
+    if (hasDetails(m)) openMember(id, false);
   }
   window.addEventListener("hashchange", openFromHash);
 
