@@ -7,7 +7,7 @@ Live site: https://ping-hsun-chiang.github.io/NDHU-spatial-lab/
 ## Features
 
 - Member tabs: **Faculty**, **Collaborators** and **Students**
-- The Students tab lists **Current Students** (name, degree, email) first, then **Alumni** (name, degree, graduation year, current position and company), most recent graduates first
+- The Students tab lists **Current Students** (name, degree, email) first, then **Alumni** (name, degree, graduation date and current employer), most recent graduates first
 - Research-interest tag filters (Faculty and Collaborators; multiple tags combine with AND) and keyword search
 - Faculty is shown as a full profile on the page (no card to click): bio, research interests, publications and an experience & education timeline
 - Collaborator cards open a detail dialog with the same information
@@ -91,7 +91,8 @@ Add `graduationDate` (plus the alumni fields) to a student entry when they gradu
   "degree": "M.S.",
   "graduationDate": "2026.07",
   "currentPosition": "GIS Engineer",
-  "currentCompany": "Example Co.",
+  "currentCompany": "範例股份有限公司",
+  "currentCompanyEn": "Example Co., Ltd.",
   "email": "john@example.com",
   "publications": [],
   "timeline": [
@@ -113,7 +114,8 @@ Add `graduationDate` (plus the alumni fields) to a student entry when they gradu
 | `publications[].links` | `doi`, `pdf`, `arxiv`, `url` (any other link, e.g. a thesis repository); leave empty strings to hide a button |
 | `timeline[].type` | `experience` or `education`; alumni pages show `experience` entries only |
 | `graduationDate` | Students: `"YYYY.MM"` (e.g. `"2026.07"`), or `"YYYY"` when the month is unknown. Shown as *Jul 2026*; the older `graduationYear` field is still accepted |
-| `currentPosition`, `currentCompany` | Alumni: current job title and employer |
+| `currentPosition`, `currentCompany` | Alumni: current job title and employer (any language); shown in the detail view |
+| `currentCompanyEn` | Alumni: English employer name, shown on the card (falls back to `currentCompany`) |
 | `status` | Optional: `current` or `alumni`, overrides the automatic rule below |
 
 Empty fields are hidden automatically, and a tab with no members is hidden until someone is added to it. Publications are listed newest first; leave `year` as `null` for accepted / in-press papers to list them at the top. To rename or reorder tabs, edit the `categories` array. A category with `"display": "profile"` (Faculty by default) shows each member's full profile directly on the page instead of a card grid, and hides the search and filter bar.
