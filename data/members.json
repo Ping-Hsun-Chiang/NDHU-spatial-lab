@@ -12,40 +12,104 @@
       "avatar": "",
       "title": "Professor",
       "affiliation": "National Dong Hwa University",
-      "email": "",
+      "email": "wuweiying1011@mail.ndhu.edu.tw",
       "website": "",
       "bio": "",
-      "interests": [],
-      "publications": [],
-      "timeline": []
-    },
-    {
-      "id": "lin-chen",
-      "category": "collaborators",
-      "name": "Lin Chen",
-      "avatar": "",
-      "title": "Associate Research Fellow",
-      "affiliation": "Institute of Earth Observation (Example)",
-      "email": "",
-      "website": "https://example.org",
-      "bio": "Lin collaborates with the lab on deep-learning approaches for satellite image segmentation and urban heat island analysis.",
-      "interests": [
-        "Remote Sensing",
-        "Deep Learning",
-        "Urban Climate"
-      ],
+      "interests": ["Spatial Statistics"],
       "publications": [
         {
-          "title": "Transformer-based segmentation of urban land cover from Sentinel-2 imagery",
-          "authors": "L. Chen, A. Morgan",
-          "venue": "ISPRS Journal of Photogrammetry and Remote Sensing",
-          "year": 2024,
-          "links": { "doi": "https://doi.org/10.0000/example.2024.031", "pdf": "", "arxiv": "https://arxiv.org/abs/0000.00001" }
+          "title": "Regularized nonlinear regression with dependent errors and its application to a biomechanical model",
+          "authors": "Hojun You, Kyubaek Yoon, Wei-Ying Wu, Jongeun Choi, Chae Young Lim",
+          "venue": "Annals of the Institute of Statistical Mathematics (accepted)",
+          "year": null,
+          "links": { "doi": "", "pdf": "", "arxiv": "" }
+        },
+        {
+          "title": "Information Detection on the Spatial Varying Model",
+          "authors": "Tzyy-Shyang Lin and Wei-Ying Wu",
+          "venue": "Journal of the Chinese Statistical Association, 60, 233–260",
+          "year": 2022,
+          "links": { "doi": "", "pdf": "", "arxiv": "" }
+        },
+        {
+          "title": "Conditions on which cokriging does not do better than kriging",
+          "authors": "Chae Young Lim and Wei-Ying Wu",
+          "venue": "Journal of Multivariate Analysis, 192",
+          "year": 2022,
+          "links": { "doi": "", "pdf": "", "arxiv": "" }
+        },
+        {
+          "title": "Regularized Nonlinear Regression for Simultaneously Selecting and Estimating Key Model Parameters",
+          "authors": "Jongeun Choi, Kyubaek Yoon, Chae Young Lim, Hojun You, Wei-Ying Wu",
+          "venue": "Engineering Applications of Artificial Intelligence, 2267–2290",
+          "year": 2022,
+          "links": { "doi": "", "pdf": "", "arxiv": "" }
+        },
+        {
+          "title": "The information detection for the Generalized Additive Model",
+          "authors": "S.-T. Huang and W.-Y. Wu",
+          "venue": "Journal of Statistical Computation and Simulation, 90, 2267–2290",
+          "year": 2022,
+          "links": { "doi": "", "pdf": "", "arxiv": "" }
+        },
+        {
+          "title": "Adaptively Weighted Group Lasso for Semiparametric Quantile Regression Models",
+          "authors": "T. Honda, C.-K. Ing and W.-Y. Wu",
+          "venue": "Bernoulli, 25, 3311–3338",
+          "year": 2019,
+          "links": { "doi": "", "pdf": "", "arxiv": "" }
+        },
+        {
+          "title": "Numerical Instability of Calculating Inverse of Spatial Covariance Matrices",
+          "authors": "C. Y. Lim, C.-H. Chen and W.-Y. Wu",
+          "venue": "Statistics & Probability Letters, 129, 182–188",
+          "year": 2017,
+          "links": { "doi": "", "pdf": "", "arxiv": "" }
+        },
+        {
+          "title": "Estimation of Smoothness of a Stationary Gaussian Random Field",
+          "authors": "W.-Y. Wu and C. Y. Lim",
+          "venue": "Statistica Sinica, 26, 1729–1745",
+          "year": 2016,
+          "links": { "doi": "", "pdf": "", "arxiv": "" }
+        },
+        {
+          "title": "Anesthesia information management system-based near real-time decision support to manage intraoperative hypotension and hypertension",
+          "authors": "B. G. Nair, M. Horibe, S. F. Newman, W.-Y. Wu, G. N. Peterson and H. A. Schwid",
+          "venue": "Anesthesia & Analgesia, 118, 206–214",
+          "year": 2014,
+          "links": { "doi": "", "pdf": "", "arxiv": "" }
+        },
+        {
+          "title": "Tail estimation of the spectral density for a stationary Gaussian random field",
+          "authors": "W.-Y. Wu, C. Y. Lim and Y. Xiao",
+          "venue": "Journal of Multivariate Analysis, 116, 74–91",
+          "year": 2013,
+          "links": { "doi": "", "pdf": "", "arxiv": "" }
+        },
+        {
+          "title": "Near real-time notification of gaps in cuff blood pressure recordings for improved patient monitoring",
+          "authors": "B. G. Nair, M. Horibe, S. F. Newman, W.-Y. Wu and H. A. Schwid",
+          "venue": "Journal of Clinical Monitoring and Computing, 27, 265–271",
+          "year": 2013,
+          "links": { "doi": "", "pdf": "", "arxiv": "" }
+        },
+        {
+          "title": "Solving the sum-of-ratios problem by a stochastic search algorithm",
+          "authors": "W.-Y. Wu, R.-L. Sheu and Ş. İ. Birbil",
+          "venue": "Journal of Global Optimization, 42, 91–109",
+          "year": 2008,
+          "links": { "doi": "", "pdf": "", "arxiv": "" }
         }
       ],
       "timeline": [
-        { "type": "experience", "period": "2019 – Present", "role": "Associate Research Fellow", "organization": "Institute of Earth Observation (Example)", "description": "" },
-        { "type": "education", "period": "2013 – 2018", "role": "Ph.D. in Computer Science", "organization": "Example Institute of Technology", "description": "" }
+        { "type": "experience", "period": "Aug 2023 – Present", "role": "Professor", "organization": "Department of Applied Mathematics, National Dong Hwa University", "description": "" },
+        { "type": "experience", "period": "Aug 2018 – Jul 2023", "role": "Associate Professor", "organization": "Department of Applied Mathematics, National Dong Hwa University", "description": "" },
+        { "type": "experience", "period": "Aug 2012 – Jul 2018", "role": "Assistant Professor", "organization": "Department of Applied Mathematics, National Dong Hwa University", "description": "" },
+        { "type": "experience", "period": "Aug 2011 – Aug 2012", "role": "Postdoctoral Researcher", "organization": "Institute of Statistical Science, Academia Sinica", "description": "" },
+        { "type": "education", "period": "Sep 2006 – Jul 2011", "role": "Ph.D. in Statistics", "organization": "Michigan State University", "description": "" },
+        { "type": "education", "period": "Sep 2002 – Jun 2005", "role": "M.S. in Applied Mathematics", "organization": "National Cheng Kung University", "description": "" },
+        { "type": "education", "period": "Sep 1998 – Jun 2002", "role": "B.S. in Mathematics", "organization": "National Cheng Kung University", "description": "" }
       ]
     },
     {
