@@ -9,7 +9,8 @@ Live site: https://ping-hsun-chiang.github.io/NDHU-spatial-lab/
 - Member tabs: **Faculty**, **Collaborators** and **Students**
 - The Students tab lists **Current Students** (name, degree, email) first, then **Alumni** (name, degree, graduation year, current position and company), most recent graduates first
 - Research-interest tag filters (Faculty and Collaborators; multiple tags combine with AND) and keyword search
-- Faculty and collaborator cards open a detail dialog with bio, publications (DOI / PDF / arXiv links) and an experience & education timeline
+- Faculty is shown as a full profile on the page (no card to click): bio, research interests, publications and an experience & education timeline
+- Collaborator cards open a detail dialog with the same information
 - Alumni cards open a detail dialog with email, publications and work experience; current student cards are not clickable
 - Deep links to a profile, e.g. `index.html#member=alex-morgan`
 
@@ -115,7 +116,7 @@ Add `graduationDate` (plus the alumni fields) to a student entry when they gradu
 | `currentPosition`, `currentCompany` | Alumni: current job title and employer |
 | `status` | Optional: `current` or `alumni`, overrides the automatic rule below |
 
-Empty fields are hidden automatically. To rename or reorder tabs, edit the `categories` array.
+Empty fields are hidden automatically. To rename or reorder tabs, edit the `categories` array. A category with `"display": "profile"` (Faculty by default) shows each member's full profile directly on the page instead of a card grid, and hides the search and filter bar.
 
 ### Current students vs. alumni
 
