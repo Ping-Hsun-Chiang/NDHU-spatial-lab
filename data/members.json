@@ -12,7 +12,7 @@
       "avatar": "assets/img/avatars/wei-ying-wu.jpg",
       "title": "Professor",
       "affiliation": "National Dong Hwa University",
-      "email": "wuweiying1011@mail.ndhu.edu.tw",
+      "email": "wuweiying1011@gms.ndhu.edu.tw",
       "website": "",
       "bio": "",
       "interests": ["Spatial Statistics"],
@@ -121,6 +121,8 @@
       "graduationDate": "2026.01",
       "currentPosition": "軟體設計資深工程師",
       "currentCompany": "台達電子工業股份有限公司",
+
+      "currentCompanyEn": "Delta Electronics, Inc.",
       "email": "andrewchiang228@gmail.com",
       "publications": [
         {
@@ -144,6 +146,8 @@
       "graduationDate": "2026.07",
       "currentPosition": "AI 應用工程師",
       "currentCompany": "旺矽科技股份有限公司",
+
+      "currentCompanyEn": "MPI Corporation",
       "email": "",
       "publications": [
         {
@@ -188,6 +192,8 @@
       "graduationDate": "2025.01",
       "currentPosition": "",
       "currentCompany": "景碩科技股份有限公司",
+
+      "currentCompanyEn": "Kinsus Interconnect Technology Corp.",
       "email": "",
       "publications": [
         {
@@ -209,6 +215,8 @@
       "graduationDate": "2025.01",
       "currentPosition": "客戶品質工程師 CQE",
       "currentCompany": "日月光半導體製造股份有限公司",
+
+      "currentCompanyEn": "Advanced Semiconductor Engineering, Inc. (ASE)",
       "email": "a951951a@gmail.com",
       "publications": [
         {
@@ -233,6 +241,8 @@
       "graduationDate": "2025.07",
       "currentPosition": "",
       "currentCompany": "景碩科技股份有限公司",
+
+      "currentCompanyEn": "Kinsus Interconnect Technology Corp.",
       "email": "",
       "publications": [
         {
@@ -275,6 +285,8 @@
       "graduationDate": "2024.07",
       "currentPosition": "高級工程師",
       "currentCompany": "富采光電股份有限公司",
+
+      "currentCompanyEn": "Ennostar Corporation",
       "email": "611011104@gms.ndhu.edu.tw",
       "publications": [
         {
@@ -298,6 +310,8 @@
       "graduationDate": "2024.07",
       "currentPosition": "",
       "currentCompany": "緯穎科技服務股份有限公司",
+
+      "currentCompanyEn": "Wiwynn Corporation",
       "email": "",
       "publications": [
         {
@@ -317,8 +331,10 @@
       "avatar": "assets/img/avatars/ying-han-shiung.jpg",
       "degree": "M.S.",
       "graduationDate": "2023.07",
-      "currentPosition": "代理教師",
+      "currentPosition": "教師",
       "currentCompany": "宜昌國中",
+
+      "currentCompanyEn": "Hualien County Yichang Junior High School",
       "email": "adso90349034@gmail.com",
       "publications": [
         {
@@ -330,7 +346,7 @@
         }
       ],
       "timeline": [
-        { "type": "experience", "period": "2022 – Present", "role": "代理教師", "organization": "宜昌國中", "description": "" }
+        { "type": "experience", "period": "2022 – Present", "role": "教師", "organization": "宜昌國中", "description": "" }
       ]
     },
     {
@@ -340,9 +356,11 @@
       "avatar": "",
       "degree": "M.S.",
       "graduationDate": "2023.07",
-      "currentPosition": "",
+      "currentPosition": "資深 AI 系統工程師",
       "currentCompany": "緯穎科技服務股份有限公司",
-      "email": "",
+
+      "currentCompanyEn": "Wiwynn Corporation",
+      "email": "243.432.7@gmail.com",
       "publications": [
         {
           "title": "Statistical Learning in the Universal Kriging",
@@ -352,7 +370,10 @@
           "links": { "doi": "", "pdf": "", "arxiv": "", "url": "https://hdl.handle.net/11296/rthh4a" }
         }
       ],
-      "timeline": []
+      "timeline": [
+        { "type": "experience", "period": "2025 – Present", "role": "資深 AI 系統工程師", "organization": "緯穎科技服務股份有限公司", "description": "" },
+        { "type": "experience", "period": "2023", "role": "助理工程師", "organization": "工業技術研究院", "description": "" }
+      ]
     },
     {
       "id": "sheng-lien-hsu",
@@ -363,6 +384,8 @@
       "graduationDate": "2021.12",
       "currentPosition": "應用系統課",
       "currentCompany": "華邦電子股份有限公司",
+
+      "currentCompanyEn": "Winbond Electronics Corporation",
       "email": "b22759001@gmail.com",
       "publications": [
         {
@@ -387,6 +410,8 @@
       "graduationDate": "2021.12",
       "currentPosition": "",
       "currentCompany": "廣達電腦股份有限公司",
+
+      "currentCompanyEn": "Quanta Computer Inc.",
       "email": "",
       "publications": [
         {
@@ -408,6 +433,8 @@
       "graduationDate": "2020.07",
       "currentPosition": "",
       "currentCompany": "台灣中油股份有限公司",
+
+      "currentCompanyEn": "CPC Corporation, Taiwan",
       "email": "",
       "publications": [
         {
@@ -429,6 +456,8 @@
       "graduationDate": "2019.07",
       "currentPosition": "",
       "currentCompany": "艾爾法數位股份有限公司",
+
+      "currentCompanyEn": "Alfa Digital Co., Ltd.",
       "email": "",
       "publications": [
         {
@@ -471,6 +500,8 @@
       "graduationDate": "2015",
       "currentPosition": "",
       "currentCompany": "永豐商業銀行股份有限公司",
+
+      "currentCompanyEn": "Bank SinoPac Co., Ltd.",
       "email": "",
       "publications": [
         {
@@ -513,6 +544,8 @@
       "graduationDate": "2014",
       "currentPosition": "",
       "currentCompany": "國泰金控數數發中心",
+
+      "currentCompanyEn": "Cathay Financial Holdings, Digital, Data and Technology Center (DDT)",
       "email": "",
       "publications": [
         {
