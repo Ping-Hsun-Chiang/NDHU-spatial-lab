@@ -305,7 +305,12 @@
 
   function publicationsHtml(pubs) {
     if (!pubs || !pubs.length) return '<p class="muted">No publications listed yet.</p>';
-    var sorted = pubs.slice().sort(function (a, b) { return (b.year || 0) - (a.year || 0); });
+    /* Newest first; entries without a year (e.g. accepted / in press) are listed at the top. */
+    var sorted = pubs.slice().sort(function (a, b) {
+      var ya = Number(a.year) || Infinity;
+      var yb = Number(b.year) || Infinity;
+      return ya === yb ? 0 : (yb > ya ? 1 : -1);
+    });
     return '<ol class="pub-list">' + sorted.map(function (p) {
       var l = p.links || {};
       var links = linkHtml(l.doi, "DOI") + linkHtml(l.pdf, "PDF") + linkHtml(l.arxiv, "arXiv") + linkHtml(l.url, "Link");
@@ -470,6 +475,10 @@
     .then(function (data) {
       state.categories = data.categories || [];
       state.members = (data.members || []).map(normalizeMember);
+      /* Hide tabs that have no members yet; they reappear once someone is added. */
+      state.categories = state.categories.filter(function (c) {
+        return state.members.some(function (m) { return m.category === c.id; });
+      });
       if (state.categories.length && !state.categories.some(function (c) { return c.id === state.activeTab; })) {
         state.activeTab = state.categories[0].id;
       }
