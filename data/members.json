@@ -18,6 +18,13 @@
       "interests": ["Spatial Statistics"],
       "publications": [
         {
+          "title": "DeepKriging on the global data",
+          "authors": "H.-Y. Huang, W.-T. Wang, P.-H. Chiang and W.-Y. Wu",
+          "venue": "Japanese Journal of Statistics and Data Science, 1–27",
+          "year": 2026,
+          "links": { "doi": "", "pdf": "", "arxiv": "https://arxiv.org/abs/2604.01689" }
+        },
+        {
           "title": "Regularized nonlinear regression with dependent errors and its application to a biomechanical model",
           "authors": "Hojun You, Kyubaek Yoon, Wei-Ying Wu, Jongeun Choi, Chae Young Lim",
           "venue": "Annals of the Institute of Statistical Mathematics (accepted)",
