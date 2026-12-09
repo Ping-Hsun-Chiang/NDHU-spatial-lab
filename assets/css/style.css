@@ -140,6 +140,16 @@ button.tag[aria-pressed="true"] { background: var(--accent); border-color: var(-
 .site-footer { padding: 2rem 0; color: var(--muted); font-size: .85rem; border-top: 1px solid var(--border); background: var(--surface); }
 
 @media (max-width: 600px) {
+  /* Students: two compact tiles per row on phones */
+  .member-grid.students-mode { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .6rem; }
+  .students-mode .member-card { padding: .85rem .8rem; gap: .5rem; }
+  .students-mode .card-head { flex-direction: column; align-items: flex-start; gap: .5rem; }
+  .students-mode .avatar { width: 44px; height: 44px; font-size: .9rem; }
+  .students-mode .card-name { font-size: .95rem; line-height: 1.3; }
+  .students-mode .card-title { font-size: .78rem; }
+  .students-mode .card-job { font-size: .78rem; }
+  .students-mode .card-email { font-size: .75rem; }
+  .students-mode .group-heading { font-size: 1.1rem; }
   .site-nav { gap: .8rem; font-size: .9rem; }
   .member-dialog { padding: 1.5rem 1.1rem; }
   .profile-head { flex-direction: column; align-items: flex-start; }

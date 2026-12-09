@@ -280,6 +280,7 @@
     els.toolbar.hidden = profileMode;
     els.count.hidden = profileMode;
     els.grid.classList.toggle("profile-mode", profileMode);
+    els.grid.classList.toggle("students-mode", state.activeTab === "students");
     if (profileMode) {
       els.grid.innerHTML = membersInTab().map(profileHtml).join("");
       return;
