@@ -78,7 +78,7 @@ button.tag[aria-pressed="true"] { background: var(--accent); border-color: var(-
 .card-email { font-size: .85rem; overflow-wrap: anywhere; }
 .card-job { margin: 0; display: grid; gap: .1rem; font-size: .88rem; }
 .job-position { font-weight: 600; }
-.job-company { color: var(--muted); }
+.job-company { color: var(--text); font-weight: 500; }
 /* Inline profile (Faculty) */
 .member-grid.profile-mode { grid-template-columns: 1fr; }
 .profile-panel { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow); padding: clamp(1.25rem, 3vw, 2.25rem); display: grid; gap: 2rem; }
@@ -112,6 +112,7 @@ button.tag[aria-pressed="true"] { background: var(--accent); border-color: var(-
 .profile-head p { margin: .1rem 0; color: var(--muted); }
 .profile-links { display: flex; gap: 1rem; flex-wrap: wrap; font-size: .9rem; }
 .alumni-box { display: flex; gap: 2rem; flex-wrap: wrap; background: var(--accent-soft); border-radius: 8px; padding: .75rem 1rem; margin-bottom: 1rem; font-size: .9rem; }
+.alumni-box .info-sub { display: block; font-size: .78rem; color: var(--muted); }
 .alumni-box span { display: block; font-size: .75rem; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); }
 .member-dialog h3 { margin: 1.5rem 0 .6rem; font-size: 1rem; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); }
 

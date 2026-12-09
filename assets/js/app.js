@@ -108,7 +108,8 @@
   function currentJob(m) {
     return {
       position: m.currentPosition || (m.currentCompany ? "" : m.currentAffiliation || ""),
-      company: m.currentCompany || ""
+      company: m.currentCompany || "",
+      companyEn: m.currentCompanyEn || ""
     };
   }
 
@@ -234,9 +235,9 @@
       '<h3 class="card-name">' + escapeHtml(m.name) + "</h3>" +
       '<p class="card-title">' + escapeHtml(m.degree || "") + "</p>" +
       (grad ? '<p class="card-title">Graduated ' + escapeHtml(grad) + "</p>" : "") + "</div></div>" +
-      ((job.position || job.company)
-        ? '<p class="card-job">' + (job.position ? '<span class="job-position">' + escapeHtml(job.position) + "</span>" : "") +
-          (job.company ? '<span class="job-company">' + escapeHtml(job.company) + "</span>" : "") + "</p>"
+      /* Card shows the employer only (English name when available); the job title is in the detail view. */
+      ((job.companyEn || job.company)
+        ? '<p class="card-job"><span class="job-company">' + escapeHtml(job.companyEn || job.company) + "</span></p>"
         : "") +
       "</button>";
   }
@@ -342,6 +343,15 @@
     return value ? "<div><span>" + label + "</span>" + escapeHtml(value) + "</div>" : "";
   }
 
+  /* Company in English, with the original (Chinese) name underneath when both are given. */
+  function companyItem(job) {
+    var main = job.companyEn || job.company;
+    if (!main) return "";
+    var sub = job.companyEn && job.company && job.company !== job.companyEn
+      ? '<small class="info-sub">' + escapeHtml(job.company) + "</small>" : "";
+    return "<div><span>Company</span>" + escapeHtml(main) + sub + "</div>";
+  }
+
   /* Alumni detail: degree, graduation year, current job, email, publications and work experience. */
   function alumniDialogHtml(m) {
     var job = currentJob(m);
@@ -355,7 +365,7 @@
       infoItem("Degree", m.degree) +
       infoItem("Graduation", formatGraduation(m)) +
       infoItem("Current Position", job.position) +
-      infoItem("Company", job.company) + "</div>" +
+      companyItem(job) + "</div>" +
       ((m.publications || []).length ? "<h3>Publications</h3>" + publicationsHtml(m.publications) : "") +
       (experience.length ? "<h3>Experience</h3>" + timelineHtml(experience, true) : "");
   }
