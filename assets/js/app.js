@@ -475,6 +475,16 @@
   }
   window.addEventListener("hashchange", openFromHash);
 
+  /* Keep the Contact section's email in step with the first faculty member in members.json. */
+  function syncContactEmail() {
+    var faculty = state.members.find(function (m) { return m.category === "faculty" && m.email; });
+    if (!faculty) return;
+    document.querySelectorAll("[data-contact-email]").forEach(function (a) {
+      a.href = "mailto:" + faculty.email;
+      if (a.textContent.indexOf("@") !== -1) a.textContent = faculty.email;
+    });
+  }
+
   /* ---------- Init ---------- */
   document.getElementById("year").textContent = new Date().getFullYear();
 
@@ -496,6 +506,7 @@
       renderTabs();
       renderTagFilters();
       renderGrid();
+      syncContactEmail();
       openFromHash();
     })
     .catch(function (err) {

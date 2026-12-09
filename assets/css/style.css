@@ -135,6 +135,30 @@ button.tag[aria-pressed="true"] { background: var(--accent); border-color: var(-
 .tl-desc { margin: .1rem 0 0; font-size: .9rem; color: var(--muted); }
 .muted { color: var(--muted); }
 
+/* Contact */
+.contact { padding: 2.5rem 0 3.5rem; border-top: 1px solid var(--border); }
+.contact h2 { margin-top: 0; }
+.contact-card { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow); overflow: hidden; }
+.contact-intro { background: linear-gradient(135deg, var(--accent), #164f63); color: #fff; padding: clamp(1.5rem, 4vw, 2.5rem); display: flex; flex-direction: column; align-items: flex-start; gap: .75rem; }
+.contact-intro h3 { margin: 0; font-size: 1.5rem; }
+.contact-intro p { margin: 0; opacity: .9; max-width: 34ch; }
+.contact-button { margin-top: .5rem; display: inline-flex; align-items: center; gap: .5rem; background: #fff; color: var(--accent); font-weight: 600; text-decoration: none; padding: .6rem 1.1rem; border-radius: 999px; transition: transform .15s; }
+.contact-button:hover { transform: translateY(-1px); }
+.contact-button svg { width: 18px; height: 18px; fill: currentColor; }
+.contact-list { list-style: none; margin: 0; padding: clamp(1.25rem, 3.5vw, 2.25rem); display: grid; gap: 1.25rem; }
+.contact-list li { display: flex; gap: 1rem; align-items: flex-start; line-height: 1.55; }
+.contact-icon { flex: none; width: 40px; height: 40px; border-radius: 10px; background: var(--accent-soft); display: grid; place-items: center; }
+.contact-icon svg { width: 20px; height: 20px; fill: var(--accent); }
+.contact-label { display: block; font-size: .72rem; font-weight: 600; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
+.contact-list a { overflow-wrap: anywhere; }
+@media (max-width: 720px) { .contact-card { grid-template-columns: 1fr; } }
+@media (max-width: 600px) {
+  .contact-list { padding: 1.25rem 1rem; gap: 1rem; font-size: .93rem; }
+  .contact-list li { gap: .75rem; }
+  .contact-icon { width: 34px; height: 34px; border-radius: 8px; }
+  .contact-icon svg { width: 17px; height: 17px; }
+}
+
 /* Info sections & footer */
 .info-block { padding: 1.5rem 0; border-top: 1px solid var(--border); }
 .info-block h2 { margin-top: 0; }
