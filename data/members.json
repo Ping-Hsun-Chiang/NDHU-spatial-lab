@@ -72,25 +72,27 @@
       ]
     },
     {
-      "id": "chung-2026",
+      "id": "mu-yin-zhong",
       "category": "students",
-      "name": "鐘睦茵",
+      "name": "Mu-Yin Zhong",
       "avatar": "",
       "degree": "M.S.",
       "graduationDate": "2026.07",
-      "currentPosition": "",
-      "currentCompany": "",
+      "currentPosition": "AI 應用工程師",
+      "currentCompany": "旺矽科技股份有限公司",
       "email": "",
       "publications": [
         {
           "title": "Spatiotemporal Varying Coefficient Models for Assessing the Association Between Air Pollution and Health Outcomes in Taiwan",
-          "authors": "鐘睦茵",
+          "authors": "M.-Y. Zhong",
           "venue": "M.S. Thesis, National Dong Hwa University",
           "year": 2026,
           "links": { "doi": "", "pdf": "", "arxiv": "", "url": "https://hdl.handle.net/11296/kk7pc7" }
         }
       ],
-      "timeline": []
+      "timeline": [
+        { "type": "experience", "period": "Dec 2026 – Present", "role": "AI 應用工程師", "organization": "旺矽科技股份有限公司", "description": "" }
+      ]
     },
     {
       "id": "yi-ling-chung",
