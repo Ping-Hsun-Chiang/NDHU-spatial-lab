@@ -284,9 +284,9 @@
       "avatar": "",
       "degree": "M.S.",
       "graduationDate": "2023.07",
-      "currentPosition": "",
-      "currentCompany": "",
-      "email": "",
+      "currentPosition": "代理教師",
+      "currentCompany": "宜昌國中",
+      "email": "adso90349034@gmail.com",
       "publications": [
         {
           "title": "Application of Spatial Models on California Covid-19 Data",
@@ -296,7 +296,9 @@
           "links": { "doi": "", "pdf": "", "arxiv": "", "url": "https://hdl.handle.net/11296/j4229n" }
         }
       ],
-      "timeline": []
+      "timeline": [
+        { "type": "experience", "period": "2022 – 2026", "role": "代理教師", "organization": "吉安國中、宜昌國中", "description": "" }
+      ]
     },
     {
       "id": "chia-hung-lin",
@@ -326,9 +328,9 @@
       "avatar": "",
       "degree": "M.S.",
       "graduationDate": "2021.12",
-      "currentPosition": "",
-      "currentCompany": "",
-      "email": "",
+      "currentPosition": "應用系統課",
+      "currentCompany": "華邦電子股份有限公司",
+      "email": "b22759001@gmail.com",
       "publications": [
         {
           "title": "Statistical analysis of ADHD regional distribution and related diseases",
@@ -338,7 +340,9 @@
           "links": { "doi": "", "pdf": "", "arxiv": "", "url": "https://hdl.handle.net/11296/6qb4cz" }
         }
       ],
-      "timeline": []
+      "timeline": [
+        { "type": "experience", "period": "May 2022 – Jul 2023", "role": "設備系統整合課", "organization": "華邦電子股份有限公司", "description": "" }
+      ]
     },
     {
       "id": "bo-yu-lin",
