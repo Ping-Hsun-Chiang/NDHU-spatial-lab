@@ -118,7 +118,7 @@ Add `graduationDate` (plus the alumni fields) to a student entry when they gradu
 | `currentCompanyEn` | Alumni: English employer name, shown on the card (falls back to `currentCompany`) |
 | `status` | Optional: `current` or `alumni`, overrides the automatic rule below |
 
-The email in the Contact section is filled in from the first faculty member's `email`, so it only needs to be changed in `data/members.json`. Other Contact text (lab, address) lives in `index.html`.
+The email in the Contact section is filled in from the first faculty member's `email`, so it only needs to be changed in `data/members.json`. The location text lives in `index.html`.
 
 Empty fields are hidden automatically, and a tab with no members is hidden until someone is added to it. Publications are listed newest first; leave `year` as `null` for accepted / in-press papers to list them at the top. To rename or reorder tabs, edit the `categories` array. A category with `"display": "profile"` (Faculty by default) shows each member's full profile directly on the page instead of a card grid, and hides the search and filter bar.
 
