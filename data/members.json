@@ -1,56 +1,23 @@
 {
   "categories": [
-    {
-      "id": "faculty",
-      "label": "Faculty"
-    },
-    {
-      "id": "collaborators",
-      "label": "Collaborators"
-    },
-    {
-      "id": "students",
-      "label": "Students"
-    }
+    { "id": "faculty", "label": "Faculty", "display": "profile" },
+    { "id": "collaborators", "label": "Collaborators" },
+    { "id": "students", "label": "Students" }
   ],
   "members": [
     {
-      "id": "alex-morgan",
+      "id": "wei-ying-wu",
       "category": "faculty",
-      "name": "Alex Morgan",
+      "name": "Wei-Ying Wu",
       "avatar": "",
-      "title": "Professor & Lab Director",
-      "affiliation": "Department of Natural Resources and Environmental Studies",
-      "email": "alex.morgan@example.edu",
+      "title": "Professor",
+      "affiliation": "National Dong Hwa University",
+      "email": "",
       "website": "",
-      "bio": "Alex leads the Spatial Lab and works on spatial statistics, remote sensing and GIS-based decision support for environmental planning. Current projects focus on land-use change modelling and coastal hazard mapping.",
-      "interests": [
-        "Spatial Statistics",
-        "Remote Sensing",
-        "GIS",
-        "Land Use Change"
-      ],
-      "publications": [
-        {
-          "title": "Bayesian spatial models for land-use transition in mountainous watersheds",
-          "authors": "A. Morgan, L. Chen, R. Patel",
-          "venue": "International Journal of Geographical Information Science",
-          "year": 2025,
-          "links": { "doi": "https://doi.org/10.0000/example.2025.001", "pdf": "", "arxiv": "" }
-        },
-        {
-          "title": "Multi-sensor fusion for shoreline change detection",
-          "authors": "A. Morgan, S. Wang",
-          "venue": "Remote Sensing of Environment",
-          "year": 2023,
-          "links": { "doi": "https://doi.org/10.0000/example.2023.014", "pdf": "", "arxiv": "https://arxiv.org/abs/0000.00000" }
-        }
-      ],
-      "timeline": [
-        { "type": "experience", "period": "2020 – Present", "role": "Professor", "organization": "National Dong Hwa University", "description": "Director of the Spatial Lab." },
-        { "type": "experience", "period": "2014 – 2020", "role": "Associate Professor", "organization": "National Dong Hwa University", "description": "" },
-        { "type": "education", "period": "2008 – 2013", "role": "Ph.D. in Geography", "organization": "Example State University", "description": "Dissertation on spatial point-process models." }
-      ]
+      "bio": "",
+      "interests": [],
+      "publications": [],
+      "timeline": []
     },
     {
       "id": "lin-chen",
