@@ -106,7 +106,7 @@ Add `graduationDate` (plus the alumni fields) to a student entry when they gradu
 | Field | Notes |
 | --- | --- |
 | `id` | Unique, URL-safe; used for deep links |
-| `category` | `faculty`, `collaborators` or `students` (must match an `id` in `categories`) |
+| `category` | `faculty`, `collaborators`, `students` or `exchange` (must match an `id` in `categories`) |
 | `avatar` | Optional image path; initials are shown when empty or missing |
 | `title` | Faculty / collaborators: job title |
 | `degree` | Students: `M.S.` or `Ph.D.` (Ph.D. students are listed first) |
@@ -117,10 +117,29 @@ Add `graduationDate` (plus the alumni fields) to a student entry when they gradu
 | `currentPosition`, `currentCompany` | Alumni: current job title and employer (any language); shown in the detail view |
 | `currentCompanyEn` | Alumni: English employer name, shown on the card (falls back to `currentCompany`) |
 | `status` | Optional: `current` or `alumni`, overrides the automatic rule below |
+| `nationality`, `institution` | Exchange students: country and home university |
+| `startDate`, `endDate` | Exchange students: visit period, `"YYYY.MM"` or `"YYYY"`. Shown as *Sep 2026 – Jan 2027*; most recent visits are listed first |
 
 The email in the Contact section is filled in from the first faculty member's `email`, so it only needs to be changed in `data/members.json`. The location text lives in `index.html`.
 
 Empty fields are hidden automatically, and a tab with no members is hidden until someone is added to it. Publications are listed newest first; leave `year` as `null` for accepted / in-press papers to list them at the top. To rename or reorder tabs, edit the `categories` array. A category with `"display": "profile"` (Faculty by default) shows each member's full profile directly on the page instead of a card grid, and hides the search and filter bar.
+
+### Exchange students
+
+Exchange students appear under the **Exchange Students** tab as simple cards (name, nationality, home institution, period and email); they do not open a detail view.
+
+```json
+{
+  "id": "jane-doe",
+  "category": "exchange",
+  "name": "Jane Doe",
+  "nationality": "Japan",
+  "institution": "Example University",
+  "startDate": "2026.09",
+  "endDate": "2027.01",
+  "email": ""
+}
+```
 
 ### Current students vs. alumni
 

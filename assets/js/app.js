@@ -51,12 +51,20 @@
    * Graduation date from "graduationDate" ("2018.07", "2018-07" or "2018"),
    * falling back to the older "graduationYear" field. Month is 0 when unknown.
    */
-  function graduation(m) {
-    var raw = m.graduationDate != null && m.graduationDate !== "" ? m.graduationDate : m.graduationYear;
+  function parseYearMonth(raw) {
     var match = String(raw == null ? "" : raw).trim().match(/^(\d{4})(?:[.\-\/](\d{1,2}))?$/);
     if (!match) return null;
     var month = match[2] ? Number(match[2]) : 0;
     return { year: Number(match[1]), month: month >= 1 && month <= 12 ? month : 0 };
+  }
+
+  function formatYearMonth(d) {
+    if (!d) return "";
+    return d.month ? MONTHS[d.month - 1] + " " + d.year : String(d.year);
+  }
+
+  function graduation(m) {
+    return parseYearMonth(m.graduationDate != null && m.graduationDate !== "" ? m.graduationDate : m.graduationYear);
   }
 
   function graduationKey(m) {
@@ -66,9 +74,25 @@
 
   /* "Jul 2018", or just "2014" when the month is unknown. */
   function formatGraduation(m) {
-    var g = graduation(m);
-    if (!g) return "";
-    return g.month ? MONTHS[g.month - 1] + " " + g.year : String(g.year);
+    return formatYearMonth(graduation(m));
+  }
+
+  /* Exchange period from "startDate" / "endDate", e.g. "Sep 2026 – Jan 2027". */
+  function formatPeriod(m) {
+    var start = formatYearMonth(parseYearMonth(m.startDate));
+    var end = formatYearMonth(parseYearMonth(m.endDate));
+    if (start && end) return start === end ? start : start + " – " + end;
+    return start ? start + " – " : end;
+  }
+
+  /* Exchange students: most recent visit first; entries without dates stay on top. */
+  function byStartDesc(a, b) {
+    var sa = parseYearMonth(a.startDate);
+    var sb = parseYearMonth(b.startDate);
+    var ka = sa ? sa.year * 100 + sa.month : Infinity;
+    var kb = sb ? sb.year * 100 + sb.month : Infinity;
+    if (ka !== kb) return kb > ka ? 1 : -1;
+    return a.name.localeCompare(b.name);
   }
 
   /* A student is an alumnus when "status" says so, or when the graduation date has passed. */
@@ -125,7 +149,7 @@
 
   /* Alumni and collaborators open a detail dialog; current students and inline profiles do not. */
   function hasDetails(m) {
-    if (isProfileCategory(m.category)) return false;
+    if (isProfileCategory(m.category) || m.category === "exchange") return false;
     return m.category !== "students" || isAlumni(m);
   }
 
@@ -140,7 +164,8 @@
     }
     if (!state.query) return true;
     var haystack = [member.name, member.title, member.degree, member.cohort, member.bio, member.affiliation,
-      member.currentPosition, member.currentCompany, member.currentAffiliation, formatGraduation(member)]
+      member.currentPosition, member.currentCompany, member.currentAffiliation, member.nationality, member.institution,
+      formatGraduation(member)]
       .concat(tags).join(" ").toLowerCase();
     return haystack.indexOf(state.query) !== -1;
   }
@@ -179,7 +204,7 @@
 
   /* ---------- Research interest filters ---------- */
   function renderTagFilters() {
-    var hideTags = state.activeTab === "students";
+    var hideTags = state.activeTab === "students" || state.activeTab === "exchange";
     els.tagFilters.parentElement.hidden = hideTags;
     if (hideTags) return;
     var counts = {};
@@ -242,7 +267,21 @@
       "</button>";
   }
 
+  /* Exchange student: name, nationality, home institution, period and email; not clickable. */
+  function exchangeCardHtml(m) {
+    var period = formatPeriod(m);
+    var lines = [m.nationality, m.institution].filter(Boolean).map(function (t) {
+      return '<p class="card-title">' + escapeHtml(t) + "</p>";
+    }).join("");
+    return '<div class="member-card static">' +
+      '<div class="card-head">' + avatarHtml(m) + "<div>" +
+      '<h3 class="card-name">' + escapeHtml(m.name) + "</h3>" + lines +
+      (period ? '<p class="card-title">' + escapeHtml(period) + "</p>" : "") + "</div></div>" +
+      emailHtml(m.email) + "</div>";
+  }
+
   function cardHtml(m) {
+    if (m.category === "exchange") return exchangeCardHtml(m);
     if (m.category === "students") return isAlumni(m) ? alumniCardHtml(m) : currentStudentCardHtml(m);
     var meta = "";
     if (m.affiliation) {
@@ -281,7 +320,7 @@
     els.toolbar.hidden = profileMode;
     els.count.hidden = profileMode;
     els.grid.classList.toggle("profile-mode", profileMode);
-    els.grid.classList.toggle("students-mode", state.activeTab === "students");
+    els.grid.classList.toggle("students-mode", state.activeTab === "students" || state.activeTab === "exchange");
     if (profileMode) {
       els.grid.innerHTML = membersInTab().map(profileHtml).join("");
       return;
@@ -293,6 +332,7 @@
     } else if (state.activeTab === "students") {
       els.grid.innerHTML = studentsHtml(list);
     } else {
+      if (state.activeTab === "exchange") list.sort(byStartDesc);
       els.grid.innerHTML = list.map(cardHtml).join("");
     }
   }

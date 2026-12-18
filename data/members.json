@@ -2,7 +2,8 @@
   "categories": [
     { "id": "faculty", "label": "Faculty", "display": "profile" },
     { "id": "collaborators", "label": "Collaborators" },
-    { "id": "students", "label": "Students" }
+    { "id": "students", "label": "Students" },
+    { "id": "exchange", "label": "Exchange Students" }
   ],
   "members": [
     {
@@ -564,6 +565,26 @@
         }
       ],
       "timeline": []
+    },
+    {
+      "id": "sima-kamandloo",
+      "category": "exchange",
+      "name": "Sima Kamandloo",
+      "nationality": "",
+      "institution": "",
+      "startDate": "",
+      "endDate": "",
+      "email": ""
+    },
+    {
+      "id": "nann-theint-kham-ko-k",
+      "category": "exchange",
+      "name": "Nann Theint Kham Ko K",
+      "nationality": "",
+      "institution": "",
+      "startDate": "",
+      "endDate": "",
+      "email": ""
     }
   ]
 }
