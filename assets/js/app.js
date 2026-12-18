@@ -204,18 +204,15 @@
 
   /* ---------- Research interest filters ---------- */
   function renderTagFilters() {
-    var hideTags = state.activeTab === "students" || state.activeTab === "exchange";
-    els.tagFilters.parentElement.hidden = hideTags;
-    if (hideTags) return;
     var counts = {};
     membersInTab().forEach(function (m) {
       (m.interests || []).forEach(function (t) { counts[t] = (counts[t] || 0) + 1; });
     });
     var tags = Object.keys(counts).sort(function (a, b) { return a.localeCompare(b); });
-    if (!tags.length) {
-      els.tagFilters.innerHTML = '<span class="muted">No tags available</span>';
-      return;
-    }
+    /* Hide the filter row on student tabs, and anywhere no member has interest tags yet. */
+    var hideTags = state.activeTab === "students" || state.activeTab === "exchange" || !tags.length;
+    els.tagFilters.parentElement.hidden = hideTags;
+    if (hideTags) return;
     els.tagFilters.innerHTML = tags.map(function (t) {
       return '<button class="tag" type="button" data-tag="' + escapeHtml(t) + '" aria-pressed="' + state.activeTags.has(t) + '">' +
         escapeHtml(t) + " (" + counts[t] + ")</button>";
@@ -468,7 +465,7 @@
     dialogContent.innerHTML =
       '<div class="profile-head">' + avatarHtml(m, "lg") + "<div>" +
       '<h2 id="dialog-name">' + escapeHtml(m.name) + "</h2>" +
-      "<p>" + escapeHtml(m.title || "") + (category ? " · " + escapeHtml(category.label) : "") + "</p>" +
+      "<p>" + escapeHtml([m.title, category && category.label].filter(Boolean).join(" · ")) + "</p>" +
       (m.cohort ? "<p>Cohort: " + escapeHtml(m.cohort) + "</p>" : "") +
       (m.affiliation ? "<p>" + escapeHtml(m.affiliation) + "</p>" : "") +
       (links ? '<div class="profile-links">' + links + "</div>" : "") + "</div></div>" +
